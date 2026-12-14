@@ -54,9 +54,9 @@ LexCite AI is a local-first legal research web application built for law-firm as
 
 ## Installation Steps
 
-1. Navigate to the project root:
+1. Navigate to the Day 1 project root:
    ```powershell
-   cd lexcite-ai
+   cd "lexcite-ai/Day 1"
    ```
 
 2. Create and activate a virtual environment:
