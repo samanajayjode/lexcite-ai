@@ -1,0 +1,248 @@
+{
+  "generated_at": "2026-12-14T13:11:20.450139+00:00",
+  "documents": [
+    {
+      "key": "it_act_2000",
+      "document_id": 1,
+      "title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "checksum": "48399d923db97e5f74b73e532e8f9f4d31c986a96beb3b886100646b46d23ea4",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+        "strategy_used": "it_act",
+        "total_pages": 34,
+        "total_sections_detected": 98,
+        "successfully_parsed_sections": 98,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": [
+          "1 page(s) contained no extractable text layer (cover or scanned page)."
+        ]
+      }
+    },
+    {
+      "key": "dpdp_act_2023",
+      "document_id": 2,
+      "title": "Digital Personal Data Protection Act, 2023",
+      "checksum": "4deb23981d3010c8225a2ff6149e7243dc2268455b299e283afebdd7b72a7d15",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Digital Personal Data Protection Act, 2023",
+        "strategy_used": "dpdp_act",
+        "total_pages": 21,
+        "total_sections_detected": 45,
+        "successfully_parsed_sections": 45,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "it_rules_2021",
+      "document_id": 3,
+      "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "checksum": "a4c1a468dab5ffa29280a8d37a10a2a0d4d2644394ce5254db5b9eb714422c9d",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+        "strategy_used": "it_rules",
+        "total_pages": 33,
+        "total_sections_detected": 25,
+        "successfully_parsed_sections": 25,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "dpdp_rules_2025",
+      "document_id": 4,
+      "title": "Digital Personal Data Protection Rules, 2025",
+      "checksum": "eabc7d05e013144615d78ddc0e8b9c9aac1920e814f4fad38ce6560951f5aa08",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Digital Personal Data Protection Rules, 2025",
+        "strategy_used": "dpdp_rules",
+        "total_pages": 41,
+        "total_sections_detected": 30,
+        "successfully_parsed_sections": 30,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": [
+          "Skipped pages 1-23 (Hindi Gazette text); parsed English notification from page 24."
+        ]
+      }
+    },
+    {
+      "key": "it_rules_corrigendum_2026_02_26",
+      "document_id": 5,
+      "title": "IT Rules Amendment 2026 Corrigendum (G.S.R. 148(E))",
+      "checksum": "f487995c6657534763a59f0795af9ec0b6e69a997110067cb2096dbd171dfdf0",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "IT Rules Amendment 2026 Corrigendum (G.S.R. 148(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 2,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "it_act_2000_commencement",
+      "document_id": 6,
+      "title": "IT Act, 2000 Commencement Notification (G.S.R. 788(E))",
+      "checksum": "dc6eaa0b3d8ee6fd843684339e58db4da71a115aaa140b3bbde646269e8f2372",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "IT Act, 2000 Commencement Notification (G.S.R. 788(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 1,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "it_amendment_act_2008",
+      "document_id": 7,
+      "title": "Information Technology (Amendment) Act, 2008 (Act No. 10 of 2009)",
+      "checksum": "e918fa508c9689004d91f36fd6587738a62689d0467db838bc50139f9304e0f6",
+      "processing_status": "image_only_unparsed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Information Technology (Amendment) Act, 2008 (Act No. 10 of 2009)",
+        "strategy_used": "gazette_notice",
+        "total_pages": 20,
+        "total_sections_detected": 0,
+        "successfully_parsed_sections": 0,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": [
+          "Image-only scanned PDF without embedded text layer; OCR is excluded."
+        ]
+      }
+    },
+    {
+      "key": "it_act_first_schedule_2022",
+      "document_id": 8,
+      "title": "IT Act First Schedule Amendment Notification (S.O. 4720(E))",
+      "checksum": "424c14914a9c6da1391d3f6278f11bfa8ccc0aaefe335fa69bcb94589a711c82",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "IT Act First Schedule Amendment Notification (S.O. 4720(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 2,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "jan_vishwas_it_act_2023",
+      "document_id": 9,
+      "title": "Jan Vishwas (Amendment of Provisions) Act, 2023 \u2014 IT Act Amendments (Serial 32)",
+      "checksum": "23cb77f3b4905932d5ca94179eac97e48e27b01b2a1b70a7e57d3900b0ed1222",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Jan Vishwas (Amendment of Provisions) Act, 2023 \u2014 IT Act Amendments (Serial 32)",
+        "strategy_used": "jan_vishwas_it_act",
+        "total_pages": 72,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": [
+          "Extracted Serial No. 32 (IT Act, 2000 amendments) from 72-page Jan Vishwas Act, 2023 Gazette PDF."
+        ]
+      }
+    },
+    {
+      "key": "jan_vishwas_it_act_commencement",
+      "document_id": 10,
+      "title": "Jan Vishwas Act, 2023 \u2014 IT Act Commencement Notification (S.O. 4745(E))",
+      "checksum": "80aaee31dafdcd4445e9be5a4659f41859a1ac32e8efa9be7e2dff0e6fd37de5",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Jan Vishwas Act, 2023 \u2014 IT Act Commencement Notification (S.O. 4745(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 2,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "dpdp_act_commencement_2025",
+      "document_id": 11,
+      "title": "DPDP Act, 2023 Commencement Notification (G.S.R. 843(E))",
+      "checksum": "6df25cd8c76ac8eb18cae81835d51d51128ffbf2ed13262843395efddf0998e5",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "DPDP Act, 2023 Commencement Notification (G.S.R. 843(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 2,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "dpdp_rules_corrigendum_2025",
+      "document_id": 12,
+      "title": "DPDP Rules, 2025 Corrigendum (G.S.R. 892(E))",
+      "checksum": "8f8d9526b511801889f8ae022b6d7c5db449283e90fe32792e5896314b32f994",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "DPDP Rules, 2025 Corrigendum (G.S.R. 892(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 1,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    },
+    {
+      "key": "dpdp_removal_of_difficulties_2026",
+      "document_id": 13,
+      "title": "Digital Personal Data Protection (Removal of Difficulties) Order, 2026 (S.O. 5458(E))",
+      "checksum": "943820975e9f35b2395c5bbb363e0db33cbc501311529abedc811a180793de86",
+      "processing_status": "completed",
+      "created_new": true,
+      "summary": {
+        "document_identifier": "Digital Personal Data Protection (Removal of Difficulties) Order, 2026 (S.O. 5458(E))",
+        "strategy_used": "gazette_notice",
+        "total_pages": 3,
+        "total_sections_detected": 1,
+        "successfully_parsed_sections": 1,
+        "failed_or_unrecognized_sections": [],
+        "duplicate_sections": [],
+        "warnings": []
+      }
+    }
+  ],
+  "errors": []
+}

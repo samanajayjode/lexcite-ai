@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="/" class="btn btn-sm lex-btn-outline">&larr; Back to Research Console</a>
+</div>
+
+<section class="card lex-card mb-4">
+    <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+            <div>
+                <span class="badge lex-badge-navy mb-2">{{ document.document_type }}</span>
+                <h1 class="h4 fw-bold text-navy mb-1">{{ document.title }}</h1>
+                <p class="small text-muted mb-0">{{ document.authority }}</p>
+            </div>
+            <span class="badge lex-badge-verified">{{ sections|length }} Stored Sections</span>
+        </div>
+
+        <div class="row g-3 small bg-light rounded-2 p-3 border">
+            <div class="col-md-4">
+                <div class="text-muted">Publication Date</div>
+                <div class="fw-semibold text-navy">{{ document.publication_date or "Not specified" }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted">Processing Status</div>
+                <div class="fw-semibold text-navy">{{ document.processing_status }}</div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-muted">Official Source</div>
+                <div class="text-truncate">
+                    <a href="{{ document.source_url }}" target="_blank" rel="noopener noreferrer">{{ document.source_url }}</a>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="text-muted">Version / Amendment / Commencement Note</div>
+                <div class="text-dark">{{ document.version or "Not specified" }}</div>
+            </div>
+            <div class="col-12">
+                <div class="text-muted">SHA-256 Checksum</div>
+                <code class="small">{{ document.checksum }}</code>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="card lex-card">
+    <div class="card-header lex-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span class="fw-semibold text-navy">Stored Statutory Sections</span>
+        <form action="/documents/{{ document.id }}" method="get" class="d-flex gap-2">
+            <input
+                type="text"
+                name="section"
+                class="form-control form-control-sm"
+                placeholder="Jump to section/rule (e.g. 43)"
+                value="{{ highlighted_number or '' }}"
+                aria-label="Highlight section number"
+            >
+            <button type="submit" class="btn btn-sm lex-btn-primary">Highlight</button>
+        </form>
+    </div>
+    <div class="card-body p-4">
+        {% for sec in sections %}
+        {% set is_highlighted = highlighted_number and sec.section_number.lower() == highlighted_number.lower() %}
+        <article
+            id="section-{{ sec.id }}"
+            class="lex-doc-section p-3 rounded-2 mb-3 {% if is_highlighted %}lex-section-highlight{% endif %}"
+        >
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                <h2 class="h6 fw-bold text-navy mb-0">
+                    {% if document.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ sec.section_number }}
+                    {% if sec.heading %}&mdash; {{ sec.heading }}{% endif %}
+                </h2>
+                <span class="badge text-bg-light border text-navy">{{ sec.source_location }}</span>
+            </div>
+            <pre class="lex-verbatim mb-0">{{ sec.full_text }}</pre>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
