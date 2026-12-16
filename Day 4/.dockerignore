@@ -1,0 +1,38 @@
+# Virtual environments & secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local runtime DB, FAISS artifacts, and QA snapshots (Docker builds clean seed corpus from data/raw/)
+data/processed/*.db
+data/processed/*.db-shm
+data/processed/*.db-wal
+data/processed/*.db.bak
+data/processed/*.faiss
+data/processed/chunks_meta.json
+data/processed/*.sqlite
+data/processed/*.sqlite3
+docs/day*.json
+models/
+*.log
+
+# Git & editor metadata
+.git/
+.gitignore
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

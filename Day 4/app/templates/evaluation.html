@@ -1,0 +1,543 @@
+{% extends "base.html" %}
+
+{% block title %}Evaluation Dashboard — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-navy mb-1">Legal Research Evaluation Dashboard</h1>
+        <p class="text-muted small mb-0">
+            Live benchmark metrics computed strictly from AnswerService &amp; SQLite citation checks over
+            <strong>{{ eval_state.dataset.dataset_name }}</strong> (v{{ eval_state.dataset.dataset_version }},
+            {{ eval_state.dataset.total_questions }} questions).
+        </p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="button" id="run-eval-btn" class="btn btn-sm lex-btn-primary">
+            Run Evaluation
+        </button>
+        <button type="button" id="refresh-eval-btn" class="btn btn-sm lex-btn-outline">
+            Refresh Results
+        </button>
+        <button type="button" id="inspect-failed-btn" class="btn btn-sm btn-outline-danger">
+            Failed Questions
+        </button>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Export benchmark results">
+            <a id="export-json-link" href="/api/evaluation/export?format=json" class="btn lex-btn-outline">Export JSON</a>
+            <a id="export-csv-link" href="/api/evaluation/export?format=csv" class="btn lex-btn-outline">Export CSV</a>
+        </div>
+    </div>
+</div>
+
+<!-- Execution Status, Progress & Run Selector -->
+<section class="card lex-card mb-4">
+    <div class="card-body p-3">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <span class="small fw-semibold text-navy">Execution Status:</span>
+                    <span id="eval-status-badge" class="badge text-bg-secondary">Idle</span>
+                    <span id="eval-progress-text" class="small text-muted">0 / {{ eval_state.dataset.total_questions }}</span>
+                </div>
+                <div class="progress" style="height: 8px;" role="progressbar" aria-label="Benchmark progress">
+                    <div id="eval-progress-bar" class="progress-bar bg-primary" style="width: 0%;"></div>
+                </div>
+                <div id="eval-timestamp" class="small text-muted mt-1">No benchmark run executed yet.</div>
+            </div>
+            <div class="col-md-4">
+                <label for="eval-run-select" class="form-label small text-muted mb-1">Stored Evaluation Run</label>
+                <select id="eval-run-select" class="form-select form-select-sm lex-input">
+                    <option value="">No persisted runs yet</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <div id="eval-alert" class="small alert alert-info py-2 px-3 mb-0 d-none" role="status"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Empty State -->
+<section id="eval-empty-state" class="card lex-card text-center p-5 mb-4">
+    <div class="mx-auto" style="max-width: 560px;">
+        <div class="lex-empty-icon mx-auto mb-3">&check;</div>
+        <h2 class="h5 fw-bold text-navy mb-2">Ready to Benchmark LexCite AI</h2>
+        <p class="text-muted small mb-3">
+            Evaluations never execute automatically on page load and never modify user research matters.
+            Click <strong>Run Evaluation</strong> above to execute all {{ eval_state.dataset.total_questions }} dataset questions through the live pipeline.
+        </p>
+    </div>
+</section>
+
+<!-- Metrics Dashboard (hidden until a run exists) -->
+<div id="eval-results-wrapper" class="d-none">
+    <!-- Row 1: Counts & Overall Accuracy -->
+    <section class="row g-3 mb-3">
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Questions Evaluated</div>
+                <div id="m-total-questions" class="h4 fw-bold text-navy mb-0">0</div>
+                <div id="m-split-counts" class="small text-muted">0 sup / 0 unsup</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Overall Accuracy</div>
+                <div id="m-overall-accuracy" class="h4 fw-bold text-navy mb-0">0%</div>
+                <div id="m-overall-sub" class="small text-muted">All evaluated items</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Supported Correct</div>
+                <div id="m-supported-correct" class="h4 fw-bold text-success mb-0">0</div>
+                <div id="m-supported-incorrect" class="small text-muted">0 incorrect</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Correct Refusals</div>
+                <div id="m-refusals-correct" class="h4 fw-bold text-success mb-0">0</div>
+                <div id="m-refusals-incorrect" class="small text-muted">0 incorrect</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Supported Accuracy</div>
+                <div id="m-supported-accuracy" class="h4 fw-bold text-navy mb-0">0%</div>
+                <div id="m-refusal-rate" class="small text-muted">Refusal: 0%</div>
+            </div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Avg Latency</div>
+                <div id="m-avg-latency" class="h4 fw-bold text-navy mb-0">0 ms</div>
+                <div id="m-cite-errors" class="small text-muted">0 citation error rows</div>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- Row 2: Citation Integrity vs Strict Support & Recall/Precision -->
+    <section class="row g-3 mb-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Citation Existence Accuracy</div>
+                <div id="m-cit-exists" class="h4 fw-bold text-navy mb-1">0%</div>
+                <div id="m-cit-exists-sub" class="small text-muted">Sections verified to exist in SQLite</div>
+            </div></div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Strict Citation Support</div>
+                <div id="m-cit-support" class="h4 fw-bold text-navy mb-1">0%</div>
+                <div id="m-cit-support-sub" class="small text-muted">Citations grounded &amp; matching ground truth</div>
+            </div></div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Expected Section Recall</div>
+                <div id="m-sec-recall" class="h4 fw-bold text-navy mb-1">0%</div>
+                <div id="m-sec-recall-sub" class="small text-muted">Expected statutory sections cited</div>
+            </div></div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card lex-card h-100"><div class="card-body p-3">
+                <div class="small text-muted">Expected Section Precision</div>
+                <div id="m-sec-precision" class="h4 fw-bold text-navy mb-1">0%</div>
+                <div id="m-sec-precision-sub" class="small text-muted">Emitted citations matching expected</div>
+            </div></div>
+        </div>
+    </section>
+
+    <!-- Question Results Table -->
+    <section class="card lex-card">
+        <div class="card-header lex-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+                <span class="fw-semibold text-navy">Per-Question Benchmark Results</span>
+                <span id="eval-table-count" class="small text-muted ms-2">0 rows</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Filter evaluation results">
+                    <button type="button" class="btn lex-btn-primary eval-filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="btn lex-btn-outline eval-filter-btn" data-filter="supported">Supported</button>
+                    <button type="button" class="btn lex-btn-outline eval-filter-btn" data-filter="unsupported">Unsupported</button>
+                    <button type="button" class="btn lex-btn-outline eval-filter-btn" data-filter="passed">Passed</button>
+                    <button type="button" class="btn lex-btn-outline eval-filter-btn" data-filter="failed">Failed</button>
+                    <button type="button" class="btn lex-btn-outline eval-filter-btn" data-filter="citation_errors">Citation Errors</button>
+                </div>
+                <input
+                    id="eval-search-input"
+                    type="text"
+                    class="form-control form-control-sm lex-input"
+                    style="width: 220px;"
+                    placeholder="Filter ID or question..."
+                    aria-label="Filter benchmark table"
+                >
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Question</th>
+                        <th>Expected Category</th>
+                        <th>Expected Sections</th>
+                        <th>Actual Status</th>
+                        <th>Actual Cited</th>
+                        <th>Citation Check</th>
+                        <th>Recall</th>
+                        <th>Latency</th>
+                        <th>Outcome</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="eval-results-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+    const initialState = {{ eval_state | tojson }};
+    let currentState = initialState;
+    let activeFilter = "all";
+    let searchTerm = "";
+    let pollTimer = null;
+
+    const runBtn = document.getElementById("run-eval-btn");
+    const refreshBtn = document.getElementById("refresh-eval-btn");
+    const inspectFailedBtn = document.getElementById("inspect-failed-btn");
+    const runSelect = document.getElementById("eval-run-select");
+    const statusBadge = document.getElementById("eval-status-badge");
+    const progressText = document.getElementById("eval-progress-text");
+    const progressBar = document.getElementById("eval-progress-bar");
+    const timestampEl = document.getElementById("eval-timestamp");
+    const alertEl = document.getElementById("eval-alert");
+    const emptyState = document.getElementById("eval-empty-state");
+    const resultsWrapper = document.getElementById("eval-results-wrapper");
+    const tbody = document.getElementById("eval-results-tbody");
+    const tableCountEl = document.getElementById("eval-table-count");
+    const exportJsonLink = document.getElementById("export-json-link");
+    const exportCsvLink = document.getElementById("export-csv-link");
+    const searchInput = document.getElementById("eval-search-input");
+
+    function showAlert(msg, kind) {
+        if (!msg) {
+            alertEl.classList.add("d-none");
+            return;
+        }
+        alertEl.className = "small alert py-2 px-3 mb-0 alert-" + (kind || "info");
+        alertEl.textContent = msg;
+        alertEl.classList.remove("d-none");
+    }
+
+    function escapeHtml(text) {
+        return String(text || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function filterMatches(row) {
+        if (activeFilter === "supported" && row.support_status !== "supported") return false;
+        if (activeFilter === "unsupported" && row.support_status !== "unsupported") return false;
+        if (activeFilter === "passed" && !row.passed) return false;
+        if (activeFilter === "failed" && row.passed) return false;
+        if (activeFilter === "citation_errors" && !row.has_citation_error) return false;
+
+        if (searchTerm) {
+            const hay = (row.question_id + " " + row.question_text + " " + row.category + " " + row.expected_document).toLowerCase();
+            if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+    }
+
+    function renderRunSelector(runs, selectedRunId) {
+        runSelect.innerHTML = "";
+        if (!runs || runs.length === 0) {
+            const opt = document.createElement("option");
+            opt.value = "";
+            opt.textContent = "No persisted runs yet";
+            runSelect.appendChild(opt);
+            return;
+        }
+        runs.forEach(function (r) {
+            const opt = document.createElement("option");
+            opt.value = String(r.run_id);
+            const acc = r.metrics && r.metrics.overall_accuracy !== undefined ? r.metrics.overall_accuracy + "%" : r.status;
+            opt.textContent = "Run #" + r.run_id + " · " + r.status + " (" + acc + ") · " + (r.completed_at || r.started_at || "").slice(0, 19).replace("T", " ");
+            if (selectedRunId && Number(selectedRunId) === Number(r.run_id)) {
+                opt.selected = true;
+            }
+            runSelect.appendChild(opt);
+        });
+    }
+
+    function renderTable(results) {
+        const filtered = (results || []).filter(filterMatches);
+        tableCountEl.textContent = filtered.length + " of " + (results ? results.length : 0) + " questions";
+        tbody.innerHTML = "";
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-4">No benchmark questions match the selected filter.</td></tr>';
+            return;
+        }
+
+        filtered.forEach(function (row) {
+            const tr = document.createElement("tr");
+            const expLabels = row.expected_section_numbers && row.expected_section_numbers.length
+                ? row.expected_section_numbers.join(", ")
+                : "None (Refusal)";
+            const actLabels = row.actual_citations && row.actual_citations.length
+                ? row.actual_citations.map(function (c) {
+                    const unit = (c.document_type || "").toLowerCase() === "rules" ? "Rule" : "Sec.";
+                    return unit + " " + c.section_number;
+                }).join(", ")
+                : "None";
+
+            const citBadge = row.has_citation_error
+                ? '<span class="badge text-bg-warning text-dark">Error / Gap (' + row.citation_supported_count + "/" + row.citation_total_count + ")</span>"
+                : '<span class="badge lex-badge-verified">Valid (' + row.citation_supported_count + "/" + row.citation_total_count + ")</span>";
+            const passBadge = row.passed
+                ? '<span class="badge text-bg-success">PASS</span>'
+                : '<span class="badge text-bg-danger">FAIL</span>';
+
+            tr.innerHTML =
+                '<td class="fw-semibold text-navy text-nowrap">' + escapeHtml(row.question_id) + "</td>" +
+                '<td style="min-width: 240px;">' + escapeHtml(row.question_text) + "</td>" +
+                '<td><span class="badge ' + (row.support_status === "supported" ? "lex-badge-navy" : "text-bg-secondary") + '">' + escapeHtml(row.support_status) + "</span></td>" +
+                '<td class="text-nowrap">' + escapeHtml(expLabels) + "</td>" +
+                '<td class="text-nowrap">' + escapeHtml(row.actual_status) + "</td>" +
+                "<td>" + escapeHtml(actLabels) + "</td>" +
+                '<td class="text-nowrap">' + citBadge + "</td>" +
+                '<td class="text-nowrap">' + Math.round(Number(row.expected_section_recall || 0) * 100) + "%</td>" +
+                '<td class="text-nowrap">' + Number(row.latency_ms || 0).toFixed(1) + " ms</td>" +
+                "<td>" + passBadge + "</td>" +
+                '<td class="text-end"><button type="button" class="btn btn-sm lex-btn-outline toggle-detail-btn">Inspect</button></td>';
+
+            const detailTr = document.createElement("tr");
+            detailTr.className = "d-none bg-light";
+            const expectedLinks = (row.expected_sections || []).map(function (es) {
+                return '<a href="' + escapeHtml(es.viewer_url) + '" class="badge text-bg-light border text-decoration-none text-navy me-1">' +
+                    escapeHtml((es.document_type === "Rules" ? "Rule " : "Section ") + es.section_number + " — " + (es.heading || es.document_title)) +
+                    "</a>";
+            }).join("") || '<span class="text-muted">None (Unsupported / Refusal Expected)</span>';
+
+            const actualCards = (row.actual_citations || []).map(function (c) {
+                return '<div class="border rounded-2 bg-white p-2 mb-2">' +
+                    '<div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">' +
+                    '<a href="' + escapeHtml(c.viewer_url) + '" class="fw-semibold text-navy text-decoration-none">' +
+                    escapeHtml((c.document_type === "Rules" ? "Rule " : "Section ") + c.section_number + " — " + c.document_title) +
+                    "</a>" +
+                    '<span>' +
+                    (c.exists_in_corpus ? '<span class="badge lex-badge-verified me-1">Exists in DB</span>' : '<span class="badge text-bg-danger me-1">Missing in DB</span>') +
+                    (c.supports_expected ? '<span class="badge text-bg-success">Supports Expected</span>' : '<span class="badge text-bg-warning text-dark">Non-Expected / Unsupported</span>') +
+                    "</span></div>" +
+                    '<div class="small text-muted font-monospace">' + escapeHtml(c.supporting_passage) + "</div>" +
+                    "</div>";
+            }).join("") || '<div class="small text-muted">No citations emitted.</div>';
+
+            const missingHtml = (row.missing_expected || []).length
+                ? '<div class="mt-2"><strong class="text-danger">Missing Expected Sections:</strong> ' +
+                  row.missing_expected.map(function (m) { return escapeHtml(m.section_number + " (" + m.document_title + ")"); }).join(", ") + "</div>"
+                : "";
+            const incorrectHtml = (row.incorrect_citations || []).length
+                ? '<div class="mt-2"><strong class="text-warning-emphasis">Incorrect / Non-Supporting Citations:</strong> ' +
+                  row.incorrect_citations.map(function (ic) { return escapeHtml(ic.section_number + ": " + ic.reason); }).join("; ") + "</div>"
+                : "";
+
+            detailTr.innerHTML =
+                '<td colspan="11" class="p-3">' +
+                '<div class="mb-2"><strong>Category:</strong> ' + escapeHtml(row.category) + " &middot; <strong>Expected Document:</strong> " + escapeHtml(row.expected_document) + "</div>" +
+                '<div class="mb-2"><strong>Relevance Notes:</strong> ' + escapeHtml(row.relevance_explanation) + "</div>" +
+                '<div class="mb-2"><strong>Expected Sections:</strong> ' + expectedLinks + "</div>" +
+                '<div class="mb-2"><strong>Generated Answer Summary (' + escapeHtml(row.actual_status) + "):</strong>" +
+                '<div class="bg-white border rounded-2 p-2 mt-1 small" style="white-space: pre-wrap;">' + escapeHtml(row.actual_summary) + "</div></div>" +
+                "<div><strong>Actual Cited Sections &amp; Grounding Audit:</strong><div class='mt-1'>" + actualCards + "</div></div>" +
+                missingHtml + incorrectHtml +
+                "</td>";
+
+            tr.querySelector(".toggle-detail-btn").addEventListener("click", function () {
+                const isHidden = detailTr.classList.contains("d-none");
+                detailTr.classList.toggle("d-none", !isHidden);
+                this.textContent = isHidden ? "Hide" : "Inspect";
+            });
+
+            tbody.appendChild(tr);
+            tbody.appendChild(detailTr);
+        });
+    }
+
+    function renderState(state) {
+        currentState = state;
+        const run = state.current_run;
+        const isRunning = Boolean(state.is_running || (run && run.status === "running"));
+
+        runBtn.disabled = isRunning;
+        runBtn.textContent = isRunning ? "Evaluation Running..." : "Run Evaluation";
+        renderRunSelector(state.runs, run ? run.run_id : null);
+
+        if (!run) {
+            statusBadge.className = "badge text-bg-secondary";
+            statusBadge.textContent = "Idle";
+            progressText.textContent = "0 / " + state.dataset.total_questions;
+            progressBar.style.width = "0%";
+            timestampEl.textContent = "No benchmark run executed yet.";
+            emptyState.classList.remove("d-none");
+            resultsWrapper.classList.add("d-none");
+            exportJsonLink.classList.add("disabled");
+            exportCsvLink.classList.add("disabled");
+            return;
+        }
+
+        const pct = run.total_questions > 0 ? Math.round((run.completed_questions / run.total_questions) * 100) : 0;
+        progressText.textContent = run.completed_questions + " / " + run.total_questions + " (" + pct + "%)";
+        progressBar.style.width = pct + "%";
+
+        if (run.status === "running") {
+            statusBadge.className = "badge text-bg-primary";
+            statusBadge.textContent = "Running";
+            timestampEl.textContent = "Run #" + run.run_id + " started at " + (run.started_at || "");
+        } else if (run.status === "completed") {
+            statusBadge.className = "badge text-bg-success";
+            statusBadge.textContent = "Completed";
+            timestampEl.textContent = "Run #" + run.run_id + " completed at " + (run.completed_at || run.started_at || "");
+        } else {
+            statusBadge.className = "badge text-bg-danger";
+            statusBadge.textContent = "Failed";
+            timestampEl.textContent = "Run #" + run.run_id + " failed: " + (run.error_message || "Unknown error");
+        }
+
+        exportJsonLink.href = "/api/evaluation/runs/" + run.run_id + "/export?format=json";
+        exportCsvLink.href = "/api/evaluation/runs/" + run.run_id + "/export?format=csv";
+        exportJsonLink.classList.toggle("disabled", run.status !== "completed");
+        exportCsvLink.classList.toggle("disabled", run.status !== "completed");
+
+        if (run.status === "completed" && run.metrics) {
+            const m = run.metrics;
+            emptyState.classList.add("d-none");
+            resultsWrapper.classList.remove("d-none");
+
+            document.getElementById("m-total-questions").textContent = m.total_questions;
+            document.getElementById("m-split-counts").textContent = m.supported_questions + " sup / " + m.unsupported_questions + " unsup";
+            document.getElementById("m-overall-accuracy").textContent = m.overall_accuracy + "%";
+            document.getElementById("m-overall-sub").textContent = (m.correct_supported + m.correct_refusals) + "/" + m.total_questions + " passed";
+            document.getElementById("m-supported-correct").textContent = m.correct_supported + "/" + m.supported_questions;
+            document.getElementById("m-supported-incorrect").textContent = m.incorrect_supported + " incorrect";
+            document.getElementById("m-refusals-correct").textContent = m.correct_refusals + "/" + m.unsupported_questions;
+            document.getElementById("m-refusals-incorrect").textContent = m.incorrect_refusals + " incorrect";
+            document.getElementById("m-supported-accuracy").textContent = m.supported_answer_accuracy + "%";
+            document.getElementById("m-refusal-rate").textContent = "Refusal: " + m.refusal_rate + "%";
+            document.getElementById("m-avg-latency").textContent = m.average_latency_ms + " ms";
+            document.getElementById("m-cite-errors").textContent = m.citation_error_questions + " citation error rows";
+
+            document.getElementById("m-cit-exists").textContent = m.citation_existence_accuracy + "%";
+            document.getElementById("m-cit-exists-sub").textContent = m.existing_citations + "/" + m.total_citations + " citations exist in SQLite";
+            document.getElementById("m-cit-support").textContent = m.strict_citation_support + "%";
+            document.getElementById("m-cit-support-sub").textContent = m.supported_citations + "/" + m.total_citations + " citations match expected support";
+            document.getElementById("m-sec-recall").textContent = m.expected_section_recall + "%";
+            document.getElementById("m-sec-recall-sub").textContent = m.matched_expected_sections + "/" + m.total_expected_sections + " expected sections cited";
+            document.getElementById("m-sec-precision").textContent = m.expected_section_precision + "%";
+            document.getElementById("m-sec-precision-sub").textContent = m.supported_citations + "/" + m.total_citations + " emitted citations expected";
+
+            renderTable(run.results || []);
+        } else {
+            emptyState.classList.add("d-none");
+            resultsWrapper.classList.add("d-none");
+        }
+
+        if (isRunning && !pollTimer) {
+            pollTimer = window.setInterval(function () {
+                fetchStatus(run ? run.run_id : null);
+            }, 900);
+        } else if (!isRunning && pollTimer) {
+            window.clearInterval(pollTimer);
+            pollTimer = null;
+        }
+    }
+
+    async function fetchStatus(runId) {
+        try {
+            const url = runId ? "/api/evaluation/status?run_id=" + encodeURIComponent(runId) : "/api/evaluation/status";
+            const resp = await fetch(url);
+            if (!resp.ok) return;
+            const data = await resp.json();
+            renderState(data);
+        } catch (err) {
+            showAlert("Unable to refresh evaluation status.", "danger");
+        }
+    }
+
+    runBtn.addEventListener("click", async function () {
+        showAlert("", "info");
+        runBtn.disabled = true;
+        try {
+            const resp = await fetch("/api/evaluation/run", {
+                method: "POST",
+                headers: { "X-CSRF-Token": window.lexCsrfToken() }
+            });
+            const payload = await resp.json().catch(function () { return {}; });
+            if (resp.status === 409) {
+                showAlert(payload.detail || "An evaluation run is already in progress.", "warning");
+                await fetchStatus();
+                return;
+            }
+            if (!resp.ok) {
+                showAlert(payload.detail || "Failed to start evaluation.", "danger");
+                runBtn.disabled = false;
+                return;
+            }
+            showAlert("Started Run #" + payload.run_id + " across " + payload.total_questions + " questions...", "info");
+            await fetchStatus(payload.run_id);
+        } catch (err) {
+            showAlert("Network error starting evaluation run.", "danger");
+            runBtn.disabled = false;
+        }
+    });
+
+    refreshBtn.addEventListener("click", function () {
+        const selectedId = runSelect.value ? Number(runSelect.value) : null;
+        fetchStatus(selectedId);
+    });
+
+    runSelect.addEventListener("change", function () {
+        const selectedId = runSelect.value ? Number(runSelect.value) : null;
+        if (selectedId) fetchStatus(selectedId);
+    });
+
+    document.querySelectorAll(".eval-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            activeFilter = btn.getAttribute("data-filter") || "all";
+            document.querySelectorAll(".eval-filter-btn").forEach(function (b) {
+                const on = b === btn;
+                b.classList.toggle("lex-btn-primary", on);
+                b.classList.toggle("lex-btn-outline", !on);
+                b.classList.toggle("active", on);
+            });
+            if (currentState.current_run && currentState.current_run.results) {
+                renderTable(currentState.current_run.results);
+            }
+        });
+    });
+
+    inspectFailedBtn.addEventListener("click", function () {
+        const failedBtn = document.querySelector('.eval-filter-btn[data-filter="failed"]');
+        if (failedBtn) failedBtn.click();
+    });
+
+    searchInput.addEventListener("input", function () {
+        searchTerm = searchInput.value.trim().toLowerCase();
+        if (currentState.current_run && currentState.current_run.results) {
+            renderTable(currentState.current_run.results);
+        }
+    });
+
+    renderState(initialState);
+})();
+</script>
+{% endblock %}

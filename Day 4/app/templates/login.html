@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-7 col-lg-5">
+        <section class="card lex-card shadow-sm">
+            <div class="card-header lex-card-header">
+                <h1 class="h5 mb-0 fw-bold text-navy">Workspace Sign In</h1>
+            </div>
+            <div class="card-body p-4">
+                <p class="small text-muted mb-3">
+                    Sign in with your authorized LexCite AI workspace credentials to access the statutory library, research matters, and evaluation suite.
+                </p>
+
+                {% if logged_out %}
+                <div class="alert alert-success small py-2 mb-3" role="status">
+                    You have been signed out safely.
+                </div>
+                {% endif %}
+
+                {% if error_message %}
+                <div class="alert alert-danger small py-2 mb-3" role="alert">
+                    {{ error_message }}
+                </div>
+                {% endif %}
+
+                {% if not users_configured %}
+                <div class="alert alert-warning small mb-3" role="alert">
+                    <strong>No user accounts provisioned yet.</strong>
+                    Ask your workspace administrator to run <code>python scripts/create_user.py --username ... --role admin</code> or configure <code>LEXCITE_ADMIN_USERNAME</code> and <code>LEXCITE_ADMIN_PASSWORD</code> environment variables before signing in.
+                </div>
+                {% endif %}
+
+                <form id="login-form" action="/login" method="post" autocomplete="off">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <input type="hidden" name="next" value="{{ next_url }}">
+
+                    <div class="mb-3">
+                        <label for="username-input" class="form-label small fw-semibold text-navy">Username</label>
+                        <input
+                            id="username-input"
+                            name="username"
+                            type="text"
+                            class="form-control lex-input"
+                            value="{{ entered_username }}"
+                            maxlength="64"
+                            required
+                            autofocus
+                            autocomplete="username"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password-input" class="form-label small fw-semibold text-navy">Password</label>
+                        <input
+                            id="password-input"
+                            name="password"
+                            type="password"
+                            class="form-control lex-input"
+                            maxlength="128"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <button id="login-submit-btn" type="submit" class="btn lex-btn-primary w-100">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.session_secret
+data/processed/.session_secret
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Database, model cache & runtime generated files
+data/processed/*.db
+data/processed/*.db.bak
+data/processed/*.faiss
+data/processed/chunks_meta.json
+data/processed/*.sqlite
+data/processed/*.sqlite3
+data/processed/*.log
+models/
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.log
+*.sqlite
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

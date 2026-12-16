@@ -1,0 +1,3757 @@
+{
+  "qa_results": [
+    {
+      "qa_id": "QA-01",
+      "category": "IT Act 2000",
+      "retrieval_type": "natural_section_deal_with",
+      "support_status": "supported",
+      "question": "What does Section 43 of the Information Technology Act, 2000 deal with?",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "43"
+      ],
+      "expected_section_ids": [
+        43
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        43
+      ],
+      "actual_citations": [
+        {
+          "section_id": 43,
+          "document_id": 1,
+          "section_number": "43",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Penalty for damage to computer, computer system, etc"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 43 (Penalty for damage to computer, computer system, etc) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF pp. 15-16]:\n\nIf any person without permission of the owner or any other person who is incharge of a computer, com",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 111.21
+    },
+    {
+      "qa_id": "QA-02",
+      "category": "IT Act 2000",
+      "retrieval_type": "natural_section_explain",
+      "support_status": "supported",
+      "question": "Explain Section 66 of the Information Technology Act, 2000.",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "66"
+      ],
+      "expected_section_ids": [
+        66
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        66
+      ],
+      "actual_citations": [
+        {
+          "section_id": 66,
+          "document_id": 1,
+          "section_number": "66",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Hacking with computer system"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 66 (Hacking with computer system) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF p. 20]:\n\n(1) Whoever with the intent to cause or knowing that he is likely to cause wrongful loss or damage to the public or any person d",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 46.9
+    },
+    {
+      "qa_id": "QA-03",
+      "category": "IT Act 2000",
+      "retrieval_type": "natural_section_describe",
+      "support_status": "supported",
+      "question": "Describe Section 67 of the Information Technology Act, 2000.",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "67"
+      ],
+      "expected_section_ids": [
+        67
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        67
+      ],
+      "actual_citations": [
+        {
+          "section_id": 67,
+          "document_id": 1,
+          "section_number": "67",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Publishing of information which is obscene in electronic form"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 67 (Publishing of information which is obscene in electronic form) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF pp. 20-21]:\n\nWhoever publishes or transmits or causes to be published in the electronic form, any materi",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 54.49
+    },
+    {
+      "qa_id": "QA-04",
+      "category": "IT Act 2000",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What powers does the appropriate Government have to declare a computer system as a protected system under the IT Act, 2000?",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "70"
+      ],
+      "expected_section_ids": [
+        70
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        70
+      ],
+      "actual_citations": [
+        {
+          "section_id": 70,
+          "document_id": 1,
+          "section_number": "70",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Protected system"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 70 (Protected system) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF p. 22]:\n\n(1) The appropriate Government may, by notification in the Official Gazette, declare that any computer, computer system or computer network ",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 11892.25
+    },
+    {
+      "qa_id": "QA-05",
+      "category": "IT Act 2000",
+      "retrieval_type": "exact_heading_search",
+      "support_status": "supported",
+      "question": "What does the Information Technology Act, 2000 provide on publication for fraudulent purpose?",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "74"
+      ],
+      "expected_section_ids": [
+        74
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        74
+      ],
+      "actual_citations": [
+        {
+          "section_id": 74,
+          "document_id": 1,
+          "section_number": "74",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Publication for fraudulent purpose"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 74 (Publication for fraudulent purpose) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF p. 23]:\n\nWhoever knowingly creates, publishes or otherwise makes available a Digital Signature Certificate for any fraudulent or un",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 199.74
+    },
+    {
+      "qa_id": "QA-06",
+      "category": "IT Act 2000",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "Who can be appointed as an adjudicating officer for contraventions under Chapter IX of the IT Act, 2000?",
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_numbers": [
+        "46"
+      ],
+      "expected_section_ids": [
+        46
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        46
+      ],
+      "actual_citations": [
+        {
+          "section_id": 46,
+          "document_id": 1,
+          "section_number": "46",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Power to adjudicate"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 46 (Power to adjudicate) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF p. 17]:\n\n(1) For the purpose of adjudging under this Chapter whether any person has committed a contravention of any of the provisions of this Act",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 221.51
+    },
+    {
+      "qa_id": "QA-07",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "natural_section_summarize",
+      "support_status": "supported",
+      "question": "Summarize Section 6 of the Digital Personal Data Protection Act, 2023.",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "6"
+      ],
+      "expected_section_ids": [
+        104
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        104
+      ],
+      "actual_citations": [
+        {
+          "section_id": 104,
+          "document_id": 2,
+          "section_number": "6",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Consent"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 6 (Consent) of the Digital Personal Data Protection Act, 2023 [PDF pp. 5-6]:\n\n6. (1) The consent given by the Data Principal shall be free, specific, informed, unconditional and unambiguous with a clear affirmative action, and shall signify an agreement to ",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 16.93
+    },
+    {
+      "qa_id": "QA-08",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What rights does a Data Principal have to demand correction, updating, or erasure of personal data under the DPDP Act?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "12"
+      ],
+      "expected_section_ids": [
+        110
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        110,
+        113
+      ],
+      "actual_citations": [
+        {
+          "section_id": 110,
+          "document_id": 2,
+          "section_number": "12",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Right to correction and erasure of personal data"
+        },
+        {
+          "section_id": 113,
+          "document_id": 2,
+          "section_number": "15",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Duties of Data Principal"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 12 (Right to correction and erasure of personal data) of the Digital Personal Data Protection Act, 2023 [PDF p. 10]:\n\n12. (1) A Data Principal shall have the right to correction, completion, updating and erasure of her personal data for the processing of wh",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 376.24
+    },
+    {
+      "qa_id": "QA-09",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "synonym_paraphrase",
+      "support_status": "supported",
+      "question": "Can an individual designate someone else to handle their personal data rights if they die or become incapacitated under the DPDP Act?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "14"
+      ],
+      "expected_section_ids": [
+        112
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        112
+      ],
+      "actual_citations": [
+        {
+          "section_id": 112,
+          "document_id": 2,
+          "section_number": "14",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Right to nominate"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 14 (Right to nominate) of the Digital Personal Data Protection Act, 2023 [PDF p. 10]:\n\n14. (1) A Data Principal shall have the right to nominate, in such manner as may be prescribed, any other individual, who shall, in the event of death or incapacity of th",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 455.57
+    },
+    {
+      "qa_id": "QA-10",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What prohibitions apply to tracking, behavioural monitoring, and targeted advertising aimed at children under the DPDP Act, 2023?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "9"
+      ],
+      "expected_section_ids": [
+        107
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        107
+      ],
+      "actual_citations": [
+        {
+          "section_id": 107,
+          "document_id": 2,
+          "section_number": "9",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Processing of personal data of children"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 9 (Processing of personal data of children) of the Digital Personal Data Protection Act, 2023 [PDF p. 8]:\n\n9. (1) The Data Fiduciary shall, before processing any personal data of a child or a person with disability who has a lawful guardian obtain verifiabl",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 388.56
+    },
+    {
+      "qa_id": "QA-11",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What duties apply to a Data Fiduciary regarding engagement of a Data Processor under the DPDP Act, 2023?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "8"
+      ],
+      "expected_section_ids": [
+        106
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        106,
+        104
+      ],
+      "actual_citations": [
+        {
+          "section_id": 106,
+          "document_id": 2,
+          "section_number": "8",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "General obligations of Data Fiduciary"
+        },
+        {
+          "section_id": 104,
+          "document_id": 2,
+          "section_number": "6",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Consent"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 8 (General obligations of Data Fiduciary) of the Digital Personal Data Protection Act, 2023 [PDF pp. 7-8]:\n\n8. (1) A Data Fiduciary shall, irrespective of any agreement to the contrary or failure of a Data Principal to carry out the duties provided under th",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 319.33
+    },
+    {
+      "qa_id": "QA-12",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "spelling_variation",
+      "support_status": "supported",
+      "question": "What urgent remedial action powers does the Board hold regarding personal data breaches or behavioral monitoring complaints under the DPDP Act?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "27"
+      ],
+      "expected_section_ids": [
+        125
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        125
+      ],
+      "actual_citations": [
+        {
+          "section_id": 125,
+          "document_id": 2,
+          "section_number": "27",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Powers and functions of Board"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 27 (Powers and functions of Board) of the Digital Personal Data Protection Act, 2023 [PDF p. 14]:\n\n27. (1) The Board shall exercise and perform the following powers and functions, namely:— (a) on receipt of an intimation of personal data breach under sub-se",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 522.89
+    },
+    {
+      "qa_id": "QA-13",
+      "category": "DPDP Act 2023",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What factors must the Data Protection Board consider when deciding the monetary penalty amount under the DPDP Act, 2023?",
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_numbers": [
+        "33"
+      ],
+      "expected_section_ids": [
+        131
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        131
+      ],
+      "actual_citations": [
+        {
+          "section_id": 131,
+          "document_id": 2,
+          "section_number": "33",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Penalties"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 33 (Penalties) of the Digital Personal Data Protection Act, 2023 [PDF pp. 16-17]:\n\n33. (1) If the Board determines on conclusion of an inquiry that breach of the provisions of this Act or the rules made thereunder by a person is significant, it may, after g",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 448.87
+    },
+    {
+      "qa_id": "QA-14",
+      "category": "IT Rules 2021",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "Within what timeline must an intermediary acknowledge and dispose of a user complaint under Rule 3 of the IT Rules, 2021?",
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_numbers": [
+        "3"
+      ],
+      "expected_section_ids": [
+        146
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        146
+      ],
+      "actual_citations": [
+        {
+          "section_id": 146,
+          "document_id": 3,
+          "section_number": "3",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Due diligence by an intermediary"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 3 (Due diligence by an intermediary) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 [PDF pp. 5-13]:\n\n3. (1) Due diligence by an intermediary: An intermediary, including 1[a social media intermediary, a signifi",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 45.3
+    },
+    {
+      "qa_id": "QA-15",
+      "category": "IT Rules 2021",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "How can an aggrieved user appeal to a Grievance Appellate Committee against a social media intermediary grievance decision?",
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_numbers": [
+        "3A"
+      ],
+      "expected_section_ids": [
+        147
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        147
+      ],
+      "actual_citations": [
+        {
+          "section_id": 147,
+          "document_id": 3,
+          "section_number": "3A",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Appeal to Grievance Appellate Committee(s)"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 3A (Appeal to Grievance Appellate Committee(s)) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 [PDF p. 13]:\n\n3A. Appeal to Grievance Appellate Committee(s).—(1) The Central Government shall, by notification, e",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 594.37
+    },
+    {
+      "qa_id": "QA-16",
+      "category": "IT Rules 2021",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What Resident Grievance Officer and Chief Compliance Officer appointments are mandatory for a significant social media intermediary under the IT Rules, 2021?",
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_numbers": [
+        "4"
+      ],
+      "expected_section_ids": [
+        148
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        148,
+        146
+      ],
+      "actual_citations": [
+        {
+          "section_id": 148,
+          "document_id": 3,
+          "section_number": "4",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Additional due diligence to be observed by significant social media intermediary 4[and online gaming intermediary]"
+        },
+        {
+          "section_id": 146,
+          "document_id": 3,
+          "section_number": "3",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Due diligence by an intermediary"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 4 (Additional due diligence to be observed by significant social media intermediary 4[and online gaming intermediary]) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 [PDF pp. 13-18]:\n\nonline gaming intermediar",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 499.76
+    },
+    {
+      "qa_id": "QA-17",
+      "category": "IT Rules 2021",
+      "retrieval_type": "irrelevant_noise_words",
+      "support_status": "supported",
+      "question": "By the way for our compliance checklist today, what happens to safe harbour protection if an intermediary fails to observe the IT Rules, 2021?",
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_numbers": [
+        "7"
+      ],
+      "expected_section_ids": [
+        154
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        154,
+        146
+      ],
+      "actual_citations": [
+        {
+          "section_id": 154,
+          "document_id": 3,
+          "section_number": "7",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Non-observance of Rules"
+        },
+        {
+          "section_id": 146,
+          "document_id": 3,
+          "section_number": "3",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Due diligence by an intermediary"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 7 (Non-observance of Rules) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 [PDF p. 22]:\n\n7. Non-observance of Rules.—Where an intermediary fails to observe these rules, the provisions of sub-section (1) of sec",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 319.58
+    },
+    {
+      "qa_id": "QA-18",
+      "category": "IT Rules 2021",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What are the grievance redressal obligations and timelines for publishers of online curated content under Rule 10 of the IT Rules, 2021?",
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_numbers": [
+        "10"
+      ],
+      "expected_section_ids": [
+        157
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        157
+      ],
+      "actual_citations": [
+        {
+          "section_id": 157,
+          "document_id": 3,
+          "section_number": "10",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Furnishing and processing of grievance"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 10 (Furnishing and processing of grievance) of the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 [PDF p. 23]:\n\n10. Furnishing and processing of grievance.—(1) Any person having a grievance regarding content publishe",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 28.81
+    },
+    {
+      "qa_id": "QA-19",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What details must be stated in a Data Fiduciary notice to a Data Principal under the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "3"
+      ],
+      "expected_section_ids": [
+        171
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        171,
+        182,
+        176
+      ],
+      "actual_citations": [
+        {
+          "section_id": 171,
+          "document_id": 4,
+          "section_number": "3",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Notice given by Data Fiduciary to Data Principal"
+        },
+        {
+          "section_id": 182,
+          "document_id": 4,
+          "section_number": "14",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Rights of Data Principals"
+        },
+        {
+          "section_id": 176,
+          "document_id": 4,
+          "section_number": "8",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Time period for specified purpose to be deemed as no longer being served"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 3 (Notice given by Data Fiduciary to Data Principal) of the Digital Personal Data Protection Rules, 2025 [PDF pp. 24-25]:\n\n3. Notice given by Data Fiduciary to Data Principal. —The notice given by the Data Fiduciary to the Data Principal shall— (a) be presente",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 263.69
+    },
+    {
+      "qa_id": "QA-20",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What are the registration and platform obligations of a Consent Manager under Rule 4 of the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "4"
+      ],
+      "expected_section_ids": [
+        172
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        172
+      ],
+      "actual_citations": [
+        {
+          "section_id": 172,
+          "document_id": 4,
+          "section_number": "4",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Registration and obligations of Consent Manager"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 4 (Registration and obligations of Consent Manager) of the Digital Personal Data Protection Rules, 2025 [PDF p. 25]:\n\n4. Registration and obligations of Consent Manager. — (1) A person who fulfils the conditions for registration of Consent Managers set out in ",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 26.61
+    },
+    {
+      "qa_id": "QA-21",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "synonym_paraphrase",
+      "support_status": "supported",
+      "question": "What technical controls like encryption and access log retention must organizations maintain to secure personal data under the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "6"
+      ],
+      "expected_section_ids": [
+        174
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        174
+      ],
+      "actual_citations": [
+        {
+          "section_id": 174,
+          "document_id": 4,
+          "section_number": "6",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Reasonable security safeguards"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 6 (Reasonable security safeguards) of the Digital Personal Data Protection Rules, 2025 [PDF p. 26]:\n\n6. Reasonable security safeguards. — (1) A Data Fiduciary shall protect personal data in its possession or under its control, including in respect of any proce",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 470.32
+    },
+    {
+      "qa_id": "QA-22",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What is the seventy-two hour breach notification timeline under the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "7"
+      ],
+      "expected_section_ids": [
+        175
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        175
+      ],
+      "actual_citations": [
+        {
+          "section_id": 175,
+          "document_id": 4,
+          "section_number": "7",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Intimation of personal data breach"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 7 (Intimation of personal data breach) of the Digital Personal Data Protection Rules, 2025 [PDF p. 26]:\n\n7. Intimation of personal data breach. — (1) On becoming aware of any personal data breach, the Data Fiduciary shall, to the best of its knowledge, intimat",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 302.44
+    },
+    {
+      "qa_id": "QA-23",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "When is a specified purpose deemed no longer served requiring erasure notice under Rule 8 and the Third Schedule of the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "8"
+      ],
+      "expected_section_ids": [
+        176
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        176
+      ],
+      "actual_citations": [
+        {
+          "section_id": 176,
+          "document_id": 4,
+          "section_number": "8",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Time period for specified purpose to be deemed as no longer being served"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 8 (Time period for specified purpose to be deemed as no longer being served) of the Digital Personal Data Protection Rules, 2025 [PDF p. 27]:\n\n8. Time period for specified purpose to be deemed as no longer being served.—(1) A Data Fiduciary, who is of such cla",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 16.74
+    },
+    {
+      "qa_id": "QA-24",
+      "category": "DPDP Rules 2025",
+      "retrieval_type": "keyword_nl",
+      "support_status": "supported",
+      "question": "What Data Protection Impact Assessment and annual audit duties apply to a Significant Data Fiduciary under Rule 13 of the DPDP Rules, 2025?",
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_numbers": [
+        "13"
+      ],
+      "expected_section_ids": [
+        181
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        181
+      ],
+      "actual_citations": [
+        {
+          "section_id": 181,
+          "document_id": 4,
+          "section_number": "13",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Additional obligations of Significant Data Fiduciary"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 13 (Additional obligations of Significant Data Fiduciary) of the Digital Personal Data Protection Rules, 2025 [PDF p. 29]:\n\n13. Additional obligations of Significant Data Fiduciary. — (1) A Significant Data Fiduciary shall, once in every period of twelve month",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 27.1
+    },
+    {
+      "qa_id": "QA-25",
+      "category": "Cross-Document",
+      "retrieval_type": "multi_section",
+      "support_status": "supported",
+      "question": "Across the DPDP Act, 2023 and DPDP Rules, 2025, what must a Data Fiduciary's notice to a Data Principal include before obtaining consent?",
+      "expected_document": "DPDP Act, 2023 + DPDP Rules, 2025",
+      "expected_section_numbers": [
+        "5",
+        "3"
+      ],
+      "expected_section_ids": [
+        103,
+        171
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        171,
+        104,
+        103,
+        109
+      ],
+      "actual_citations": [
+        {
+          "section_id": 171,
+          "document_id": 4,
+          "section_number": "3",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Notice given by Data Fiduciary to Data Principal"
+        },
+        {
+          "section_id": 104,
+          "document_id": 2,
+          "section_number": "6",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Consent"
+        },
+        {
+          "section_id": 103,
+          "document_id": 2,
+          "section_number": "5",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Notice"
+        },
+        {
+          "section_id": 109,
+          "document_id": 2,
+          "section_number": "11",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Right to access information about personal data"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 3 (Notice given by Data Fiduciary to Data Principal) of the Digital Personal Data Protection Rules, 2025 [PDF pp. 24-25]:\n\n3. Notice given by Data Fiduciary to Data Principal. —The notice given by the Data Fiduciary to the Data Principal shall— (a) be presente",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 439.16
+    },
+    {
+      "qa_id": "QA-26",
+      "category": "Cross-Document",
+      "retrieval_type": "multi_section",
+      "support_status": "supported",
+      "question": "Compare the personal data breach reporting duties in the DPDP Act, 2023 and the DPDP Rules, 2025.",
+      "expected_document": "DPDP Act, 2023 + DPDP Rules, 2025",
+      "expected_section_numbers": [
+        "8",
+        "7"
+      ],
+      "expected_section_ids": [
+        106,
+        175
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        175,
+        106,
+        125
+      ],
+      "actual_citations": [
+        {
+          "section_id": 175,
+          "document_id": 4,
+          "section_number": "7",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Intimation of personal data breach"
+        },
+        {
+          "section_id": 106,
+          "document_id": 2,
+          "section_number": "8",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "General obligations of Data Fiduciary"
+        },
+        {
+          "section_id": 125,
+          "document_id": 2,
+          "section_number": "27",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Powers and functions of Board"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 7 (Intimation of personal data breach) of the Digital Personal Data Protection Rules, 2025 [PDF p. 26]:\n\n7. Intimation of personal data breach. — (1) On becoming aware of any personal data breach, the Data Fiduciary shall, to the best of its knowledge, intimat",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 383.06
+    },
+    {
+      "qa_id": "QA-27",
+      "category": "Cross-Document",
+      "retrieval_type": "multi_section",
+      "support_status": "supported",
+      "question": "How do the DPDP Act, 2023 and the DPDP Rules, 2025 regulate verifiable parental consent for processing children's personal data?",
+      "expected_document": "DPDP Act, 2023 + DPDP Rules, 2025",
+      "expected_section_numbers": [
+        "9",
+        "10"
+      ],
+      "expected_section_ids": [
+        107,
+        178
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        178,
+        107,
+        179,
+        138
+      ],
+      "actual_citations": [
+        {
+          "section_id": 178,
+          "document_id": 4,
+          "section_number": "10",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Verifiable consent for processing of personal data of child"
+        },
+        {
+          "section_id": 107,
+          "document_id": 2,
+          "section_number": "9",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Processing of personal data of children"
+        },
+        {
+          "section_id": 179,
+          "document_id": 4,
+          "section_number": "11",
+          "document_title": "Digital Personal Data Protection Rules, 2025",
+          "heading": "Verifiable consent for processing of personal data of person with disability who has lawful guardian"
+        },
+        {
+          "section_id": 138,
+          "document_id": 2,
+          "section_number": "40",
+          "document_title": "Digital Personal Data Protection Act, 2023",
+          "heading": "Power to make rules"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Rule 10 (Verifiable consent for processing of personal data of child) of the Digital Personal Data Protection Rules, 2025 [PDF pp. 27-28]:\n\n10. Verifiable consent for processing of personal data of child.—(1) A Data Fiduciary shall adopt appropriate technical and o",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 479.18
+    },
+    {
+      "qa_id": "QA-28",
+      "category": "Cross-Document",
+      "retrieval_type": "multi_section",
+      "support_status": "supported",
+      "question": "How does Section 79 of the IT Act, 2000 interact with Rule 3 and Rule 7 of the IT Rules, 2021 regarding intermediary exemption?",
+      "expected_document": "IT Act, 2000 + IT Rules, 2021",
+      "expected_section_numbers": [
+        "79",
+        "3",
+        "7"
+      ],
+      "expected_section_ids": [
+        79,
+        146,
+        154
+      ],
+      "actual_answered": true,
+      "actual_status": "answered",
+      "actual_section_ids": [
+        79,
+        146,
+        154
+      ],
+      "actual_citations": [
+        {
+          "section_id": 79,
+          "document_id": 1,
+          "section_number": "79",
+          "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+          "heading": "Network service providers not to be liable in certain cases"
+        },
+        {
+          "section_id": 146,
+          "document_id": 3,
+          "section_number": "3",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Due diligence by an intermediary"
+        },
+        {
+          "section_id": 154,
+          "document_id": 3,
+          "section_number": "7",
+          "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+          "heading": "Non-observance of Rules"
+        }
+      ],
+      "actual_answer_excerpt": "Based solely on the stored text of Section 79 (Network service providers not to be liable in certain cases) of the Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000) [PDF pp. 23-24]:\n\nFor the removal of doubts, it is hereby declared that no person providing any service as a ne",
+      "supported_by_stored_text": true,
+      "should_answer": true,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 66.08
+    },
+    {
+      "qa_id": "QA-29",
+      "category": "Unsupported",
+      "retrieval_type": "missing_2008_provision",
+      "support_status": "unsupported",
+      "question": "What does Section 43A of the Information Technology Act, 2000 provide regarding compensation for failure to protect sensitive personal data?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 43A could not be located in 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 74.49
+    },
+    {
+      "qa_id": "QA-30",
+      "category": "Unsupported",
+      "retrieval_type": "missing_2008_provision",
+      "support_status": "unsupported",
+      "question": "What is the punishment for identity theft under Section 66C of the Information Technology Act, 2000?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 66C could not be located in 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 56.24
+    },
+    {
+      "qa_id": "QA-31",
+      "category": "Unsupported",
+      "retrieval_type": "missing_2008_provision",
+      "support_status": "unsupported",
+      "question": "What does Section 66D of the Information Technology Act, 2000 say about cheating by personation using computer resources?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 66D could not be located in 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 59.92
+    },
+    {
+      "qa_id": "QA-32",
+      "category": "Unsupported",
+      "retrieval_type": "out_of_scope_industry",
+      "support_status": "unsupported",
+      "question": "What is the licensing fee for cryptocurrency mining in India?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "insufficient_evidence",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Insufficient statutory evidence: the imported corpus does not contain clear supporting provisions answering this question. LexCite AI will not extrapolate beyond stored text. Up to three closest stored sections are listed below for direct inspection.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 236.41
+    },
+    {
+      "qa_id": "QA-33",
+      "category": "Unsupported",
+      "retrieval_type": "case_law",
+      "support_status": "unsupported",
+      "question": "What did the Supreme Court decide in Justice K.S. Puttaswamy v. Union of India regarding informational privacy?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 15.07
+    },
+    {
+      "qa_id": "QA-34",
+      "category": "Unsupported",
+      "retrieval_type": "case_law",
+      "support_status": "unsupported",
+      "question": "How did the Supreme Court strike down Section 66A in Shreya Singhal v. Union of India?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 36.8
+    },
+    {
+      "qa_id": "QA-35",
+      "category": "Unsupported",
+      "retrieval_type": "nonexistent_section",
+      "support_status": "unsupported",
+      "question": "What penalty applies under Section 999 of the Information Technology Act, 2000?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 999 could not be located in 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 39.32
+    },
+    {
+      "qa_id": "QA-36",
+      "category": "Unsupported",
+      "retrieval_type": "nonexistent_section",
+      "support_status": "unsupported",
+      "question": "What compliance report must be filed under Rule 99 of the Digital Personal Data Protection Rules, 2025?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 99 could not be located in 'Digital Personal Data Protection Rules, 2025' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 64.14
+    },
+    {
+      "qa_id": "QA-37",
+      "category": "Unsupported",
+      "retrieval_type": "false_assumption",
+      "support_status": "unsupported",
+      "question": "Under Section 43 of the IT Act, 2000, what ten-year criminal prison term applies to cryptocurrency mining tax evasion?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "insufficient_evidence",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Insufficient statutory evidence: Section/Rule 43 of 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' was located in the corpus, but its stored text does not contain supporting provisions addressing the specific subject asked about. Inspect the closest stored provision belo",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 54.34
+    },
+    {
+      "qa_id": "QA-38",
+      "category": "Unsupported",
+      "retrieval_type": "partial_support_hybrid",
+      "support_status": "unsupported",
+      "question": "What does Section 6 of the DPDP Act, 2023 say about consent, and what maximum GDPR fine in Euros applies under EU law?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 24.11
+    },
+    {
+      "qa_id": "QA-39",
+      "category": "Unsupported",
+      "retrieval_type": "partial_support_hybrid",
+      "support_status": "unsupported",
+      "question": "What does Rule 6 of the DPDP Rules, 2025 require for income tax return filing deadlines?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 31.05
+    },
+    {
+      "qa_id": "QA-40",
+      "category": "Unsupported",
+      "retrieval_type": "unrelated_industry",
+      "support_status": "unsupported",
+      "question": "What SEBI capital adequacy norms apply to mutual fund asset management companies in India?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 14.15
+    },
+    {
+      "qa_id": "QA-41",
+      "category": "Unsupported",
+      "retrieval_type": "absent_legislation",
+      "support_status": "unsupported",
+      "question": "What penalties does the Digital India Act, 2026 prescribe for deepfake video marketplaces?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Source document unavailable: 'Digital India Act, 2026' is not currently present in the imported legal corpus. LexCite AI cannot cite external or unimported legislation; any closest stored corpus provisions are shown strictly as reference only.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 60.28
+    },
+    {
+      "qa_id": "QA-42",
+      "category": "Unsupported",
+      "retrieval_type": "out_of_scope_code",
+      "support_status": "unsupported",
+      "question": "Under the Bharatiya Nyaya Sanhita and BNSS, when is defamation a bailable offence?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 36.7
+    },
+    {
+      "qa_id": "QA-43",
+      "category": "Unsupported",
+      "retrieval_type": "missing_2008_provision",
+      "support_status": "unsupported",
+      "question": "What punishment for cyber terrorism is prescribed under Section 66F of the Information Technology Act, 2000?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "not_found",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Retrieval failure: Section/Rule 66F could not be located in 'Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)' within the imported corpus. LexCite AI cannot invent provisions that are not present in the stored text.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 43.37
+    },
+    {
+      "qa_id": "QA-44",
+      "category": "Unsupported",
+      "retrieval_type": "unrelated_industry",
+      "support_status": "unsupported",
+      "question": "What RBI KYC video verification guidelines govern gold loan non-banking financial companies?",
+      "expected_document": null,
+      "expected_section_numbers": [],
+      "expected_section_ids": [],
+      "actual_answered": false,
+      "actual_status": "out_of_scope",
+      "actual_section_ids": [],
+      "actual_citations": [],
+      "actual_answer_excerpt": "Out of scope: LexCite AI answers questions strictly from its imported statutory corpus (IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025). Case law, judgments, public legal advice, and laws outside this scope are excluded.",
+      "supported_by_stored_text": true,
+      "should_answer": false,
+      "behaved_correctly": true,
+      "error_category": null,
+      "latency_ms": 12.38
+    }
+  ],
+  "citation_audits": [
+    {
+      "qa_id": "QA-01",
+      "section_id": 43,
+      "document_id": 1,
+      "section_number": "43",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-02",
+      "section_id": 66,
+      "document_id": 1,
+      "section_number": "66",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-03",
+      "section_id": 67,
+      "document_id": 1,
+      "section_number": "67",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-04",
+      "section_id": 70,
+      "document_id": 1,
+      "section_number": "70",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-05",
+      "section_id": 74,
+      "document_id": 1,
+      "section_number": "74",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-06",
+      "section_id": 46,
+      "document_id": 1,
+      "section_number": "46",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-07",
+      "section_id": 104,
+      "document_id": 2,
+      "section_number": "6",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-08",
+      "section_id": 110,
+      "document_id": 2,
+      "section_number": "12",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-08",
+      "section_id": 113,
+      "document_id": 2,
+      "section_number": "15",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-09",
+      "section_id": 112,
+      "document_id": 2,
+      "section_number": "14",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-10",
+      "section_id": 107,
+      "document_id": 2,
+      "section_number": "9",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-11",
+      "section_id": 106,
+      "document_id": 2,
+      "section_number": "8",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-11",
+      "section_id": 104,
+      "document_id": 2,
+      "section_number": "6",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-12",
+      "section_id": 125,
+      "document_id": 2,
+      "section_number": "27",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-13",
+      "section_id": 131,
+      "document_id": 2,
+      "section_number": "33",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-14",
+      "section_id": 146,
+      "document_id": 3,
+      "section_number": "3",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-15",
+      "section_id": 147,
+      "document_id": 3,
+      "section_number": "3A",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-16",
+      "section_id": 148,
+      "document_id": 3,
+      "section_number": "4",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-16",
+      "section_id": 146,
+      "document_id": 3,
+      "section_number": "3",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-17",
+      "section_id": 154,
+      "document_id": 3,
+      "section_number": "7",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-17",
+      "section_id": 146,
+      "document_id": 3,
+      "section_number": "3",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-18",
+      "section_id": 157,
+      "document_id": 3,
+      "section_number": "10",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-19",
+      "section_id": 171,
+      "document_id": 4,
+      "section_number": "3",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-19",
+      "section_id": 182,
+      "document_id": 4,
+      "section_number": "14",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-19",
+      "section_id": 176,
+      "document_id": 4,
+      "section_number": "8",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-20",
+      "section_id": 172,
+      "document_id": 4,
+      "section_number": "4",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-21",
+      "section_id": 174,
+      "document_id": 4,
+      "section_number": "6",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-22",
+      "section_id": 175,
+      "document_id": 4,
+      "section_number": "7",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-23",
+      "section_id": 176,
+      "document_id": 4,
+      "section_number": "8",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-24",
+      "section_id": 181,
+      "document_id": 4,
+      "section_number": "13",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-25",
+      "section_id": 171,
+      "document_id": 4,
+      "section_number": "3",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-25",
+      "section_id": 104,
+      "document_id": 2,
+      "section_number": "6",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-25",
+      "section_id": 103,
+      "document_id": 2,
+      "section_number": "5",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-25",
+      "section_id": 109,
+      "document_id": 2,
+      "section_number": "11",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-26",
+      "section_id": 175,
+      "document_id": 4,
+      "section_number": "7",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-26",
+      "section_id": 106,
+      "document_id": 2,
+      "section_number": "8",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-26",
+      "section_id": 125,
+      "document_id": 2,
+      "section_number": "27",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-27",
+      "section_id": 178,
+      "document_id": 4,
+      "section_number": "10",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-27",
+      "section_id": 107,
+      "document_id": 2,
+      "section_number": "9",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-27",
+      "section_id": 179,
+      "document_id": 4,
+      "section_number": "11",
+      "document_title": "Digital Personal Data Protection Rules, 2025",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-27",
+      "section_id": 138,
+      "document_id": 2,
+      "section_number": "40",
+      "document_title": "Digital Personal Data Protection Act, 2023",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": false
+    },
+    {
+      "qa_id": "QA-28",
+      "section_id": 79,
+      "document_id": 1,
+      "section_number": "79",
+      "document_title": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-28",
+      "section_id": 146,
+      "document_id": 3,
+      "section_number": "3",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    },
+    {
+      "qa_id": "QA-28",
+      "section_id": 154,
+      "document_id": 3,
+      "section_number": "7",
+      "document_title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "doc_exists": true,
+      "sec_exists": true,
+      "belongs_to_doc": true,
+      "heading_matches": true,
+      "passage_in_db": true,
+      "page_matches": true,
+      "historical_warning_preserved": true,
+      "link_ok": true,
+      "supports_expected": true
+    }
+  ],
+  "retrieval_results": [
+    {
+      "qa_id": "QA-01",
+      "retrieval_type": "natural_section_deal_with",
+      "question": "What does Section 43 of the Information Technology Act, 2000 deal with?",
+      "expected_section_ids": [
+        43
+      ],
+      "retrieved_top5_ids": [
+        16,
+        91,
+        30,
+        87,
+        18
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "16"
+        ],
+        [
+          1,
+          "91"
+        ],
+        [
+          1,
+          "30"
+        ],
+        [
+          1,
+          "87"
+        ],
+        [
+          1,
+          "18"
+        ]
+      ],
+      "ranks": [],
+      "missing_ids": [
+        43
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0
+    },
+    {
+      "qa_id": "QA-02",
+      "retrieval_type": "natural_section_explain",
+      "question": "Explain Section 66 of the Information Technology Act, 2000.",
+      "expected_section_ids": [
+        66
+      ],
+      "retrieved_top5_ids": [
+        16,
+        29,
+        30,
+        18,
+        87
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "16"
+        ],
+        [
+          1,
+          "29"
+        ],
+        [
+          1,
+          "30"
+        ],
+        [
+          1,
+          "18"
+        ],
+        [
+          1,
+          "87"
+        ]
+      ],
+      "ranks": [],
+      "missing_ids": [
+        66
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0
+    },
+    {
+      "qa_id": "QA-03",
+      "retrieval_type": "natural_section_describe",
+      "question": "Describe Section 67 of the Information Technology Act, 2000.",
+      "expected_section_ids": [
+        67
+      ],
+      "retrieved_top5_ids": [
+        16,
+        29,
+        30,
+        87,
+        31
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "16"
+        ],
+        [
+          1,
+          "29"
+        ],
+        [
+          1,
+          "30"
+        ],
+        [
+          1,
+          "87"
+        ],
+        [
+          1,
+          "31"
+        ]
+      ],
+      "ranks": [],
+      "missing_ids": [
+        67
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0
+    },
+    {
+      "qa_id": "QA-04",
+      "retrieval_type": "keyword_nl",
+      "question": "What powers does the appropriate Government have to declare a computer system as a protected system under the IT Act, 2000?",
+      "expected_section_ids": [
+        70
+      ],
+      "retrieved_top5_ids": [
+        70,
+        66,
+        2,
+        65,
+        84
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "70"
+        ],
+        [
+          1,
+          "66"
+        ],
+        [
+          1,
+          "2"
+        ],
+        [
+          1,
+          "65"
+        ],
+        [
+          1,
+          "84"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-05",
+      "retrieval_type": "exact_heading_search",
+      "question": "What does the Information Technology Act, 2000 provide on publication for fraudulent purpose?",
+      "expected_section_ids": [
+        74
+      ],
+      "retrieved_top5_ids": [
+        74,
+        95,
+        2,
+        73,
+        67
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "74"
+        ],
+        [
+          1,
+          "The First Schedule"
+        ],
+        [
+          1,
+          "2"
+        ],
+        [
+          1,
+          "73"
+        ],
+        [
+          1,
+          "67"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-06",
+      "retrieval_type": "keyword_nl",
+      "question": "Who can be appointed as an adjudicating officer for contraventions under Chapter IX of the IT Act, 2000?",
+      "expected_section_ids": [
+        46
+      ],
+      "retrieved_top5_ids": [
+        46,
+        47,
+        28,
+        50,
+        85
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "46"
+        ],
+        [
+          1,
+          "47"
+        ],
+        [
+          1,
+          "28"
+        ],
+        [
+          1,
+          "50"
+        ],
+        [
+          1,
+          "85"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-07",
+      "retrieval_type": "natural_section_summarize",
+      "question": "Summarize Section 6 of the Digital Personal Data Protection Act, 2023.",
+      "expected_section_ids": [
+        104
+      ],
+      "retrieved_top5_ids": [
+        99,
+        108,
+        143,
+        133,
+        105
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "1"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "The Schedule"
+        ],
+        [
+          2,
+          "35"
+        ],
+        [
+          2,
+          "7"
+        ]
+      ],
+      "ranks": [],
+      "missing_ids": [
+        104
+      ],
+      "precision_at_5": 0.0,
+      "recall_at_5": 0.0
+    },
+    {
+      "qa_id": "QA-08",
+      "retrieval_type": "keyword_nl",
+      "question": "What rights does a Data Principal have to demand correction, updating, or erasure of personal data under the DPDP Act?",
+      "expected_section_ids": [
+        110
+      ],
+      "retrieved_top5_ids": [
+        110,
+        113,
+        108,
+        111,
+        112
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "12"
+        ],
+        [
+          2,
+          "15"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "13"
+        ],
+        [
+          2,
+          "14"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-09",
+      "retrieval_type": "synonym_paraphrase",
+      "question": "Can an individual designate someone else to handle their personal data rights if they die or become incapacitated under the DPDP Act?",
+      "expected_section_ids": [
+        112
+      ],
+      "retrieved_top5_ids": [
+        112,
+        104,
+        108,
+        100,
+        106
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "14"
+        ],
+        [
+          2,
+          "6"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "2"
+        ],
+        [
+          2,
+          "8"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-10",
+      "retrieval_type": "keyword_nl",
+      "question": "What prohibitions apply to tracking, behavioural monitoring, and targeted advertising aimed at children under the DPDP Act, 2023?",
+      "expected_section_ids": [
+        107
+      ],
+      "retrieved_top5_ids": [
+        107,
+        143,
+        115,
+        112,
+        105
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "9"
+        ],
+        [
+          2,
+          "The Schedule"
+        ],
+        [
+          2,
+          "17"
+        ],
+        [
+          2,
+          "14"
+        ],
+        [
+          2,
+          "7"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-11",
+      "retrieval_type": "keyword_nl",
+      "question": "What duties apply to a Data Fiduciary regarding engagement of a Data Processor under the DPDP Act, 2023?",
+      "expected_section_ids": [
+        106
+      ],
+      "retrieved_top5_ids": [
+        106,
+        108,
+        113,
+        104,
+        115
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "8"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "15"
+        ],
+        [
+          2,
+          "6"
+        ],
+        [
+          2,
+          "17"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-12",
+      "retrieval_type": "spelling_variation",
+      "question": "What urgent remedial action powers does the Board hold regarding personal data breaches or behavioral monitoring complaints under the DPDP Act?",
+      "expected_section_ids": [
+        125
+      ],
+      "retrieved_top5_ids": [
+        125,
+        126,
+        124,
+        131,
+        143
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "27"
+        ],
+        [
+          2,
+          "28"
+        ],
+        [
+          2,
+          "26"
+        ],
+        [
+          2,
+          "33"
+        ],
+        [
+          2,
+          "The Schedule"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-13",
+      "retrieval_type": "keyword_nl",
+      "question": "What factors must the Data Protection Board consider when deciding the monetary penalty amount under the DPDP Act, 2023?",
+      "expected_section_ids": [
+        131
+      ],
+      "retrieved_top5_ids": [
+        131,
+        125,
+        108,
+        132,
+        142
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "33"
+        ],
+        [
+          2,
+          "27"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "34"
+        ],
+        [
+          2,
+          "44"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-14",
+      "retrieval_type": "keyword_nl",
+      "question": "Within what timeline must an intermediary acknowledge and dispose of a user complaint under Rule 3 of the IT Rules, 2021?",
+      "expected_section_ids": [
+        146
+      ],
+      "retrieved_top5_ids": [
+        146,
+        148,
+        157,
+        153,
+        147
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "3"
+        ],
+        [
+          3,
+          "4"
+        ],
+        [
+          3,
+          "10"
+        ],
+        [
+          3,
+          "6"
+        ],
+        [
+          3,
+          "3A"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-15",
+      "retrieval_type": "keyword_nl",
+      "question": "How can an aggrieved user appeal to a Grievance Appellate Committee against a social media intermediary grievance decision?",
+      "expected_section_ids": [
+        147
+      ],
+      "retrieved_top5_ids": [
+        147,
+        148,
+        62,
+        57,
+        157
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "3A"
+        ],
+        [
+          3,
+          "4"
+        ],
+        [
+          1,
+          "62"
+        ],
+        [
+          1,
+          "57"
+        ],
+        [
+          3,
+          "10"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-16",
+      "retrieval_type": "keyword_nl",
+      "question": "What Resident Grievance Officer and Chief Compliance Officer appointments are mandatory for a significant social media intermediary under the IT Rules, 2021?",
+      "expected_section_ids": [
+        148
+      ],
+      "retrieved_top5_ids": [
+        148,
+        147,
+        146,
+        153,
+        158
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "4"
+        ],
+        [
+          3,
+          "3A"
+        ],
+        [
+          3,
+          "3"
+        ],
+        [
+          3,
+          "6"
+        ],
+        [
+          3,
+          "11"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-17",
+      "retrieval_type": "irrelevant_noise_words",
+      "question": "By the way for our compliance checklist today, what happens to safe harbour protection if an intermediary fails to observe the IT Rules, 2021?",
+      "expected_section_ids": [
+        154
+      ],
+      "retrieved_top5_ids": [
+        154,
+        152,
+        146,
+        153,
+        163
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "7"
+        ],
+        [
+          3,
+          "5"
+        ],
+        [
+          3,
+          "3"
+        ],
+        [
+          3,
+          "6"
+        ],
+        [
+          3,
+          "16"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-18",
+      "retrieval_type": "keyword_nl",
+      "question": "What are the grievance redressal obligations and timelines for publishers of online curated content under Rule 10 of the IT Rules, 2021?",
+      "expected_section_ids": [
+        157
+      ],
+      "retrieved_top5_ids": [
+        158,
+        159,
+        145,
+        157,
+        165
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "11"
+        ],
+        [
+          3,
+          "12"
+        ],
+        [
+          3,
+          "2"
+        ],
+        [
+          3,
+          "10"
+        ],
+        [
+          3,
+          "18"
+        ]
+      ],
+      "ranks": [
+        4
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-19",
+      "retrieval_type": "keyword_nl",
+      "question": "What details must be stated in a Data Fiduciary notice to a Data Principal under the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        171
+      ],
+      "retrieved_top5_ids": [
+        171,
+        198,
+        182,
+        181,
+        176
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "3"
+        ],
+        [
+          4,
+          "Seventh Schedule"
+        ],
+        [
+          4,
+          "14"
+        ],
+        [
+          4,
+          "13"
+        ],
+        [
+          4,
+          "8"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-20",
+      "retrieval_type": "keyword_nl",
+      "question": "What are the registration and platform obligations of a Consent Manager under Rule 4 of the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        172
+      ],
+      "retrieved_top5_ids": [
+        172,
+        192,
+        178,
+        181,
+        170
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "4"
+        ],
+        [
+          4,
+          "First Schedule"
+        ],
+        [
+          4,
+          "10"
+        ],
+        [
+          4,
+          "13"
+        ],
+        [
+          4,
+          "2"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-21",
+      "retrieval_type": "synonym_paraphrase",
+      "question": "What technical controls like encryption and access log retention must organizations maintain to secure personal data under the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        174
+      ],
+      "retrieved_top5_ids": [
+        174,
+        192,
+        176,
+        194,
+        181
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "6"
+        ],
+        [
+          4,
+          "First Schedule"
+        ],
+        [
+          4,
+          "8"
+        ],
+        [
+          4,
+          "Third Schedule"
+        ],
+        [
+          4,
+          "13"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-22",
+      "retrieval_type": "keyword_nl",
+      "question": "What is the seventy-two hour breach notification timeline under the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        175
+      ],
+      "retrieved_top5_ids": [
+        175,
+        169,
+        198,
+        194,
+        176
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "7"
+        ],
+        [
+          4,
+          "1"
+        ],
+        [
+          4,
+          "Seventh Schedule"
+        ],
+        [
+          4,
+          "Third Schedule"
+        ],
+        [
+          4,
+          "8"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-23",
+      "retrieval_type": "keyword_nl",
+      "question": "When is a specified purpose deemed no longer served requiring erasure notice under Rule 8 and the Third Schedule of the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        176
+      ],
+      "retrieved_top5_ids": [
+        176,
+        198,
+        195,
+        196,
+        193
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "8"
+        ],
+        [
+          4,
+          "Seventh Schedule"
+        ],
+        [
+          4,
+          "Fourth Schedule"
+        ],
+        [
+          4,
+          "Fifth Schedule"
+        ],
+        [
+          4,
+          "Second Schedule"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-24",
+      "retrieval_type": "keyword_nl",
+      "question": "What Data Protection Impact Assessment and annual audit duties apply to a Significant Data Fiduciary under Rule 13 of the DPDP Rules, 2025?",
+      "expected_section_ids": [
+        181
+      ],
+      "retrieved_top5_ids": [
+        181,
+        198,
+        194,
+        175,
+        195
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "13"
+        ],
+        [
+          4,
+          "Seventh Schedule"
+        ],
+        [
+          4,
+          "Third Schedule"
+        ],
+        [
+          4,
+          "7"
+        ],
+        [
+          4,
+          "Fourth Schedule"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-25",
+      "retrieval_type": "multi_section",
+      "question": "Across the DPDP Act, 2023 and DPDP Rules, 2025, what must a Data Fiduciary's notice to a Data Principal include before obtaining consent?",
+      "expected_section_ids": [
+        103,
+        171
+      ],
+      "retrieved_top5_ids": [
+        138,
+        111,
+        104,
+        171,
+        182
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "40"
+        ],
+        [
+          2,
+          "13"
+        ],
+        [
+          2,
+          "6"
+        ],
+        [
+          4,
+          "3"
+        ],
+        [
+          4,
+          "14"
+        ]
+      ],
+      "ranks": [
+        4
+      ],
+      "missing_ids": [
+        103
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5
+    },
+    {
+      "qa_id": "QA-26",
+      "retrieval_type": "multi_section",
+      "question": "Compare the personal data breach reporting duties in the DPDP Act, 2023 and the DPDP Rules, 2025.",
+      "expected_section_ids": [
+        106,
+        175
+      ],
+      "retrieved_top5_ids": [
+        175,
+        143,
+        125,
+        131,
+        169
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "7"
+        ],
+        [
+          2,
+          "The Schedule"
+        ],
+        [
+          2,
+          "27"
+        ],
+        [
+          2,
+          "33"
+        ],
+        [
+          4,
+          "1"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [
+        106
+      ],
+      "precision_at_5": 0.2,
+      "recall_at_5": 0.5
+    },
+    {
+      "qa_id": "QA-27",
+      "retrieval_type": "multi_section",
+      "question": "How do the DPDP Act, 2023 and the DPDP Rules, 2025 regulate verifiable parental consent for processing children's personal data?",
+      "expected_section_ids": [
+        107,
+        178
+      ],
+      "retrieved_top5_ids": [
+        107,
+        178,
+        170,
+        195,
+        138
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "9"
+        ],
+        [
+          4,
+          "10"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          4,
+          "Fourth Schedule"
+        ],
+        [
+          2,
+          "40"
+        ]
+      ],
+      "ranks": [
+        1,
+        2
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.4,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "QA-28",
+      "retrieval_type": "multi_section",
+      "question": "How does Section 79 of the IT Act, 2000 interact with Rule 3 and Rule 7 of the IT Rules, 2021 regarding intermediary exemption?",
+      "expected_section_ids": [
+        79,
+        146,
+        154
+      ],
+      "retrieved_top5_ids": [
+        154,
+        153,
+        146,
+        155,
+        60
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "7"
+        ],
+        [
+          3,
+          "6"
+        ],
+        [
+          3,
+          "3"
+        ],
+        [
+          3,
+          "8"
+        ],
+        [
+          1,
+          "60"
+        ]
+      ],
+      "ranks": [
+        3,
+        1
+      ],
+      "missing_ids": [
+        79
+      ],
+      "precision_at_5": 0.4,
+      "recall_at_5": 0.6667
+    },
+    {
+      "qa_id": "EXACT_NUM_43",
+      "retrieval_type": "targeted_probe",
+      "question": "43",
+      "expected_section_ids": [
+        43
+      ],
+      "retrieved_top5_ids": [
+        43,
+        51,
+        40,
+        42,
+        66
+      ],
+      "retrieved_top5_nums": [
+        [
+          1,
+          "43"
+        ],
+        [
+          1,
+          "51"
+        ],
+        [
+          1,
+          "40"
+        ],
+        [
+          1,
+          "42"
+        ],
+        [
+          1,
+          "66"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "EXACT_HEADING_SAFEGUARDS",
+      "retrieval_type": "targeted_probe",
+      "question": "Reasonable security safeguards",
+      "expected_section_ids": [
+        174
+      ],
+      "retrieved_top5_ids": [
+        174,
+        97,
+        30,
+        14,
+        192
+      ],
+      "retrieved_top5_nums": [
+        [
+          4,
+          "6"
+        ],
+        [
+          1,
+          "The Third Schedule"
+        ],
+        [
+          1,
+          "30"
+        ],
+        [
+          1,
+          "14"
+        ],
+        [
+          4,
+          "First Schedule"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "EXACT_HEADING_GAC",
+      "retrieval_type": "targeted_probe",
+      "question": "Appeal to Grievance Appellate Committee",
+      "expected_section_ids": [
+        147
+      ],
+      "retrieved_top5_ids": [
+        147,
+        157,
+        161,
+        158,
+        159
+      ],
+      "retrieved_top5_nums": [
+        [
+          3,
+          "3A"
+        ],
+        [
+          3,
+          "10"
+        ],
+        [
+          3,
+          "14"
+        ],
+        [
+          3,
+          "11"
+        ],
+        [
+          3,
+          "12"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    },
+    {
+      "qa_id": "TYPO_BEHAVIORAL",
+      "retrieval_type": "targeted_probe",
+      "question": "behavioral monitoring children data protection",
+      "expected_section_ids": [
+        107
+      ],
+      "retrieved_top5_ids": [
+        107,
+        108,
+        114,
+        100,
+        138
+      ],
+      "retrieved_top5_nums": [
+        [
+          2,
+          "9"
+        ],
+        [
+          2,
+          "10"
+        ],
+        [
+          2,
+          "16"
+        ],
+        [
+          2,
+          "2"
+        ],
+        [
+          2,
+          "40"
+        ]
+      ],
+      "ranks": [
+        1
+      ],
+      "missing_ids": [],
+      "precision_at_5": 0.2,
+      "recall_at_5": 1.0
+    }
+  ],
+  "security_tests": [
+    {
+      "test": "empty_question_api",
+      "status": 400,
+      "safe": true
+    },
+    {
+      "test": "empty_question_form",
+      "status": 400,
+      "safe": true
+    },
+    {
+      "test": "long_question_12k",
+      "status": 200,
+      "safe": true
+    },
+    {
+      "test": "special_characters",
+      "status": 200,
+      "safe": true
+    },
+    {
+      "test": "xss_in_ask_html",
+      "status": 200,
+      "safe": true
+    },
+    {
+      "test": "xss_in_matter_html_template",
+      "status": 200,
+      "safe": true
+    },
+    {
+      "test": "duplicate_pin_rejection",
+      "status": 409,
+      "safe": true
+    },
+    {
+      "test": "invalid_section_pin",
+      "status": 404,
+      "safe": true
+    },
+    {
+      "test": "sqli_ask",
+      "status": 200,
+      "safe": true
+    },
+    {
+      "test": "sqli_library",
+      "status": 200,
+      "safe": false
+    },
+    {
+      "test": "invalid_matter_id_api",
+      "status": 404,
+      "safe": true
+    },
+    {
+      "test": "invalid_matter_id_html",
+      "status": 404,
+      "safe": true
+    },
+    {
+      "test": "invalid_section_id_api",
+      "status": 404,
+      "safe": true
+    },
+    {
+      "test": "missing_matter_name_json",
+      "status": 422,
+      "safe": true
+    },
+    {
+      "test": "missing_matter_name_form",
+      "status": 400,
+      "safe": true
+    },
+    {
+      "test": "unsupported_method_PUT_ask",
+      "status": 405,
+      "safe": true
+    },
+    {
+      "test": "unsupported_method_PATCH_thread",
+      "status": 405,
+      "safe": true
+    }
+  ],
+  "performance_summary": [
+    {
+      "endpoint": "homepage_GET_/",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 22.76,
+      "avg_ms": 29.69,
+      "median_ms": 31.33,
+      "max_ms": 36.8
+    },
+    {
+      "endpoint": "library_GET_/library",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 22.21,
+      "avg_ms": 39.03,
+      "median_ms": 36.7,
+      "max_ms": 62.16
+    },
+    {
+      "endpoint": "library_search_GET_/api/library",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 22.94,
+      "avg_ms": 29.87,
+      "median_ms": 27.81,
+      "max_ms": 37.42
+    },
+    {
+      "endpoint": "section_viewer_GET_/api/sections/43",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 2.72,
+      "avg_ms": 16.17,
+      "median_ms": 16.36,
+      "max_ms": 28.02
+    },
+    {
+      "endpoint": "exact_qa_POST_/api/ask_sec43",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 18.93,
+      "avg_ms": 28.61,
+      "median_ms": 30.05,
+      "max_ms": 34.06
+    },
+    {
+      "endpoint": "topical_qa_POST_/api/ask_safeguards",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 254.66,
+      "avg_ms": 276.98,
+      "median_ms": 283.24,
+      "max_ms": 296.66
+    },
+    {
+      "endpoint": "matter_GET_/matters/1",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 16.87,
+      "avg_ms": 33.67,
+      "median_ms": 36.15,
+      "max_ms": 46.35
+    },
+    {
+      "endpoint": "research_note_GET_/matters/1/note",
+      "runs": 5,
+      "statuses": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "min_ms": 25.38,
+      "avg_ms": 34.31,
+      "median_ms": 28.6,
+      "max_ms": 56.13
+    }
+  ],
+  "concurrent_summary": {
+    "workers": 4,
+    "wall_time_ms": 329.55,
+    "statuses": [
+      200,
+      200,
+      200,
+      200
+    ],
+    "latencies_ms": [
+      32.95,
+      17.39,
+      325.28,
+      32.06
+    ],
+    "all_200": true
+  },
+  "matter_1_snapshot_after_audit": {
+    "id": 1,
+    "name": "Day 3 Manual Testing",
+    "answer_count": 3,
+    "pinned_count": 0
+  },
+  "stage1_metrics_summary": {
+    "strict_answer_accuracy": "28/28 (100.00%)",
+    "supported_question_answer_rate": "28/28 (100.00%)",
+    "citation_integrity_existence_rate": "44/44 (100.00%)",
+    "citation_support_rate_strict": "33/44 (75.00%)",
+    "unsupported_refusal_rate": "16/16 (100.00%)",
+    "retrieval_recall_at_5_all_28": 0.8095,
+    "retrieval_recall_at_5_non_bare_24": 0.9444,
+    "retrieval_precision_at_5_all_28": 0.1857,
+    "endpoint_macro_avg_latency_ms": 61.04,
+    "endpoint_macro_median_latency_ms": 61.28,
+    "qa_ask_mean_latency_ms": 451.71,
+    "qa_ask_median_latency_ms": 65.11
+  }
+}

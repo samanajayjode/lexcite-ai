@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Left / Main Research Column -->
+    <div class="col-lg-8">
+        <!-- Question Form Card -->
+        <section class="card lex-card mb-4">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <h1 class="h4 fw-bold text-navy mb-1">Statutory Research Query</h1>
+                        <p class="text-muted small mb-0">
+                            Answers are generated strictly from verified sections stored in the imported corpus.
+                        </p>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <a href="/library" class="btn btn-sm lex-btn-outline">Legal Library</a>
+                        <a href="/matters" class="btn btn-sm lex-btn-outline">Research Matters</a>
+                        <span class="badge lex-badge-navy">Corpus-Only Mode</span>
+                    </div>
+                </div>
+
+                {% if selected_matter %}
+                <div class="alert alert-primary py-2 px-3 small d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <span>
+                        Saving answers into Matter: <strong>{{ selected_matter.name }}</strong>
+                    </span>
+                    <a href="/matters/{{ selected_matter.id }}" class="fw-semibold text-decoration-none">Open Matter Workspace &rarr;</a>
+                </div>
+                {% endif %}
+
+                <form id="research-form" action="/ask" method="post" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token or '' }}">
+                    <label for="question-input" class="form-label fw-semibold text-navy small">
+                        Enter a question referencing Indian IT or Data Protection statutes or rules
+                    </label>
+                    <div class="input-group input-group-lg mb-3">
+                        <input
+                            id="question-input"
+                            name="question"
+                            type="text"
+                            class="form-control lex-input"
+                            placeholder="e.g., What does Section 43 of the Information Technology Act, 2000 address?"
+                            value="{{ question }}"
+                            required
+                            aria-label="Legal research question"
+                        >
+                        <button id="submit-btn" type="submit" class="btn lex-btn-primary px-4">
+                            <span class="btn-label">Search Corpus</span>
+                        </button>
+                    </div>
+
+                    <div class="row g-2 align-items-center mb-2">
+                        <div class="col-md-7">
+                            <label for="thread-select" class="form-label small text-muted mb-1">
+                                Save Q&amp;A to Research Matter (optional)
+                            </label>
+                            <select id="thread-select" name="thread_id" class="form-select form-select-sm lex-input">
+                                <option value="">Standalone Query (no matter)</option>
+                                {% for matter in matters %}
+                                <option value="{{ matter.id }}" {% if selected_thread_id == matter.id %}selected{% endif %}>
+                                    {{ matter.name }} ({{ matter.answer_count }} Q&amp;A, {{ matter.pinned_count }} pinned)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-5 text-md-end pt-md-3">
+                            <a href="/matters" class="small fw-semibold text-navy text-decoration-none">
+                                + Create or Manage Matters
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loading-state" class="lex-loading d-none align-items-center gap-2 p-3 rounded-2 mt-2" role="status" aria-live="polite">
+                    <div class="spinner-border spinner-border-sm text-navy" aria-hidden="true"></div>
+                    <span class="small fw-medium text-navy">Retrieving statutory provisions and validating database citations...</span>
+                </div>
+
+                <!-- Sample Queries -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                    <span class="small text-muted fw-medium">Sample queries:</span>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="What does Section 43 of the Information Technology Act, 2000 address?"
+                    >
+                        Section 43, IT Act 2000
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="What does Section 6 of the Digital Personal Data Protection Act, 2023 say about consent?"
+                    >
+                        Section 6, DPDP Act 2023
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="What does Rule 6 of the Digital Personal Data Protection Rules, 2025 require?"
+                    >
+                        Rule 6, DPDP Rules 2025
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="What does Rule 3A of the IT Rules, 2021 provide?"
+                    >
+                        Rule 3A, IT Rules 2021
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="What safeguards are required to prevent a personal data breach?"
+                    >
+                        Data breach safeguards
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-sm lex-chip sample-query-btn"
+                        data-query="How must companies protect children personal data?"
+                    >
+                        Children's personal data
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        {% if result is none %}
+        <section id="empty-state" class="card lex-card lex-empty-state text-center p-5">
+            <div class="mx-auto" style="max-width: 540px;">
+                <div class="lex-empty-icon mx-auto mb-3">&sect;</div>
+                <h2 class="h5 fw-bold text-navy mb-2">Ready for Cited Statutory Research</h2>
+                <p class="text-muted small mb-3">
+                    Submit a question above to retrieve exact statutory provisions, validate citations against the SQLite corpus, and inspect the verbatim source text.
+                </p>
+                <div class="d-flex justify-content-center gap-2 flex-wrap">
+                    <a href="/library" class="btn btn-sm lex-btn-outline">Browse Legal Library</a>
+                    <a href="/matters" class="btn btn-sm lex-btn-primary">Open Research Matters</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Error / Refusal State -->
+        {% elif not result.answered %}
+        <section id="error-state" class="card lex-card lex-error-card mb-4" role="alert">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge text-bg-danger">Corpus Refusal &middot; {{ result.status }}</span>
+                    <h2 class="h6 fw-bold mb-0 text-danger">Unable to Answer From Imported Corpus</h2>
+                </div>
+                <p class="mb-0 text-dark">{{ result.error_message or result.summary_text }}</p>
+                {% if result.evidence_note %}
+                <p class="small text-muted mt-2 mb-0">Evidence check: {{ result.evidence_note }}</p>
+                {% endif %}
+            </div>
+        </section>
+
+        {% if result.closest_sections %}
+        <section id="closest-sections-panel" class="card lex-card mb-4">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="fw-semibold text-navy">Closest Relevant Stored Sections</span>
+                <span class="badge text-bg-warning text-dark">Reference Only &mdash; Insufficient to Answer</span>
+            </div>
+            <div class="card-body p-4">
+                <p class="small text-muted mb-3">
+                    These stored provisions are the closest corpus matches found, but they did not establish sufficient statutory support for the full question. Inspect the verbatim text directly:
+                </p>
+                {% for sec in result.closest_sections %}
+                <div class="lex-citation-item p-3 rounded-2 {% if not loop.last %}mb-3{% endif %}">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                        <span class="badge lex-badge-navy">
+                            {% if sec.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ sec.section_number }}
+                        </span>
+                        <span class="small text-muted">{{ sec.source_location }}</span>
+                    </div>
+                    <div class="fw-semibold text-navy small mb-1">{{ sec.document_title }}</div>
+                    {% if sec.heading %}
+                    <div class="small fw-medium text-dark mb-1">{{ sec.heading }}</div>
+                    {% endif %}
+                    <p class="small text-muted mb-2">{{ sec.excerpt }}</p>
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <a href="{{ sec.viewer_url }}" class="btn btn-sm lex-btn-outline">Open Stored Section</a>
+                        <a href="/library?document_id={{ sec.document_id }}&section_id={{ sec.section_id }}" class="btn btn-sm lex-btn-outline">Open in Library</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Answer + Source Text Panels -->
+        {% else %}
+        <section id="answer-panel" class="card lex-card mb-4">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Grounded Answer Summary</span>
+                <span class="badge lex-badge-verified">Verified Corpus Extraction</span>
+            </div>
+            <div class="card-body p-4">
+                {% if result.warnings %}
+                <div id="version-warnings" class="alert alert-warning border-warning-subtle small mb-3" role="note">
+                    <div class="fw-bold text-dark mb-1">Commencement &amp; Version Notice</div>
+                    {% for warn in result.warnings %}
+                    <div class="{% if not loop.last %}mb-1{% endif %}">{{ warn }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <div class="text-uppercase small fw-bold text-muted mb-2">Explanatory Summary (Corpus-Grounded)</div>
+                    <div class="lex-answer-text">
+                        {% for para in result.summary_text.split('\n\n') %}
+                        <p class="{% if loop.last %}mb-0{% endif %}">{{ para }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if result.claims %}
+                <div id="claims-panel" class="mt-3 pt-3 border-top">
+                    <h3 class="h6 fw-bold text-navy mb-2">Supporting Passage Attribution</h3>
+                    {% for claim in result.claims %}
+                    <div class="lex-citation-item p-3 rounded-2 {% if not loop.last %}mb-2{% endif %}">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-1">
+                            <span class="small fw-semibold text-navy">{{ claim.citation_label }}</span>
+                            <a href="{{ claim.viewer_url }}" class="small fw-semibold">Verify in Source &rarr;</a>
+                        </div>
+                        <blockquote class="small fst-italic text-dark bg-white border-start border-3 border-primary ps-2 py-1 mb-0">
+                            &ldquo;{{ claim.supporting_passage }}&rdquo;
+                        </blockquote>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                {% if result.key_points %}
+                <div class="mt-3 pt-3 border-top">
+                    <h3 class="h6 fw-bold text-navy mb-2">Verbatim Statutory Clauses (Quoted Text)</h3>
+                    <ul class="list-group list-group-flush lex-clause-list">
+                        {% for clause in result.key_points %}
+                        <li class="list-group-item px-0 py-2 small font-monospace">{{ clause }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Exact Source-Text Viewer -->
+        <section id="source-text-viewer" class="card lex-card">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Exact Stored Source Text</span>
+                <span class="small text-muted">Verbatim from SQLite</span>
+            </div>
+            <div class="card-body p-4">
+                {% for sec in source_sections %}
+                <div class="lex-source-block {% if not loop.last %}mb-4 pb-4 border-bottom{% endif %}">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                        <div>
+                            <h3 class="h6 fw-bold text-navy mb-0">
+                                {{ sec.document_title }} &mdash;
+                                {% if sec.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ sec.section_number }}
+                            </h3>
+                            {% if sec.heading %}
+                            <div class="small text-muted">{{ sec.heading }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                            <span class="badge text-bg-light border text-navy">{{ sec.source_location }}</span>
+                            <a href="/library?document_id={{ sec.document_id }}&section_id={{ sec.id }}" class="btn btn-sm lex-btn-outline">Open in Library</a>
+                            <a href="{{ sec.viewer_url }}" class="btn btn-sm lex-btn-outline">Open in Document Viewer</a>
+                        </div>
+                    </div>
+                    <pre class="lex-verbatim mb-0">{{ sec.full_text }}</pre>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    </div>
+
+    <!-- Right Column: Citation Panel + Matters + Corpus Status -->
+    <div class="col-lg-4">
+        {% if result and result.answered and result.citations %}
+        <section id="citation-panel" class="card lex-card mb-4">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Verified Citations</span>
+                <span class="badge lex-badge-verified">{{ result.citations|length }} Verified</span>
+            </div>
+            <div class="card-body p-3">
+                {% for citation in result.citations %}
+                <div class="lex-citation-item p-3 rounded-2 {% if not loop.last %}mb-3{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge lex-badge-navy">
+                            {% if citation.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ citation.section_number }}
+                        </span>
+                        <span class="small fw-semibold text-success">&#10003; Stored in DB</span>
+                    </div>
+                    <div class="fw-semibold text-navy small mb-1">{{ citation.document_title }}</div>
+                    {% if citation.heading %}
+                    <div class="small text-dark mb-1">{{ citation.heading }}</div>
+                    {% endif %}
+                    <div class="small text-muted mb-2">{{ citation.source_location }}</div>
+                    {% if citation.version %}
+                    <div class="small text-muted border-top pt-2 mt-2 mb-2">{{ citation.version }}</div>
+                    {% endif %}
+                    <div class="d-grid gap-2">
+                        <a href="{{ citation.viewer_url }}" class="btn btn-sm lex-btn-primary">
+                            View Stored Section
+                        </a>
+                        {% if matters %}
+                        <div class="input-group input-group-sm lex-pin-group">
+                            <select class="form-select lex-input pin-matter-target" aria-label="Select matter to pin section">
+                                {% for m in matters %}
+                                <option value="{{ m.id }}" {% if selected_thread_id == m.id %}selected{% endif %}>{{ m.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button
+                                type="button"
+                                class="btn lex-btn-outline pin-section-action"
+                                data-section-id="{{ citation.section_id }}"
+                            >
+                                Pin Section
+                            </button>
+                        </div>
+                        <div class="small pin-feedback d-none"></div>
+                        {% else %}
+                        <a href="/matters" class="btn btn-sm lex-btn-outline">Create Matter to Pin</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <section class="card lex-card mb-4">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Research Matters</span>
+                <a href="/matters" class="small fw-semibold text-decoration-none">All Matters ({{ matters|length }})</a>
+            </div>
+            <div class="card-body p-3">
+                {% if matters %}
+                <div class="list-group list-group-flush">
+                    {% for m in matters[:5] %}
+                    <a href="/matters/{{ m.id }}" class="list-group-item list-group-item-action px-2 py-2">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-semibold text-navy small">{{ m.name }}</span>
+                            <span class="badge lex-badge-navy">{{ m.answer_count }} Q&amp;A</span>
+                        </div>
+                        <div class="small text-muted">{{ m.pinned_count }} pinned section{{ '' if m.pinned_count == 1 else 's' }}</div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="small text-muted mb-2">No research matters saved yet.</p>
+                <a href="/matters" class="btn btn-sm lex-btn-outline w-100">Create First Matter</a>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="card lex-card">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Imported Legal Corpus</span>
+                <a href="/library" class="small fw-semibold text-decoration-none">Tree Browser</a>
+            </div>
+            <div class="card-body p-3">
+                {% if corpus %}
+                <div class="list-group list-group-flush">
+                    {% for doc in corpus %}
+                    <a href="/library?document_id={{ doc.id }}" class="list-group-item list-group-item-action px-2 py-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <span class="fw-semibold text-navy small">{{ doc.title }}</span>
+                            <span class="badge lex-badge-navy">{{ doc.section_count }}</span>
+                        </div>
+                        <div class="small text-muted mt-1">
+                            {{ doc.document_type }}
+                            {% if doc.publication_date %} &middot; {{ doc.publication_date }}{% endif %}
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="small text-muted mb-0">
+                    No documents imported yet. Run <code>python scripts/import_corpus.py</code>.
+                </p>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("research-form");
+    const input = document.getElementById("question-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const loadingState = document.getElementById("loading-state");
+
+    window.addEventListener("pageshow", function () {
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            const label = submitBtn.querySelector(".btn-label");
+            if (label) {
+                label.textContent = "Search Corpus";
+            }
+        }
+        if (loadingState) {
+            loadingState.classList.add("d-none");
+            loadingState.classList.remove("d-flex");
+        }
+    });
+
+    if (form && submitBtn && loadingState) {
+        form.addEventListener("submit", function () {
+            if (!input.value.trim()) {
+                return;
+            }
+            submitBtn.disabled = true;
+            submitBtn.querySelector(".btn-label").textContent = "Searching...";
+            loadingState.classList.remove("d-none");
+            loadingState.classList.add("d-flex");
+        });
+    }
+
+    document.querySelectorAll(".sample-query-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const query = btn.getAttribute("data-query");
+            if (query && input && form) {
+                input.value = query;
+                form.requestSubmit();
+            }
+        });
+    });
+
+    document.querySelectorAll(".pin-section-action").forEach(function (btn) {
+        btn.addEventListener("click", async function () {
+            const sectionId = Number(btn.getAttribute("data-section-id"));
+            const wrapper = btn.closest(".d-grid");
+            const selectEl = wrapper.querySelector(".pin-matter-target");
+            const feedback = wrapper.querySelector(".pin-feedback");
+            const threadId = selectEl ? Number(selectEl.value) : 0;
+            if (!threadId || !sectionId) return;
+
+            btn.disabled = true;
+            feedback.className = "small pin-feedback text-muted";
+            feedback.textContent = "Pinning section...";
+            feedback.classList.remove("d-none");
+
+            try {
+                const resp = await fetch("/api/threads/" + threadId + "/pins", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json", "X-CSRF-Token": window.lexCsrfToken() },
+                    body: JSON.stringify({ section_id: sectionId })
+                });
+                const data = await resp.json();
+                if (resp.ok) {
+                    feedback.className = "small pin-feedback text-success fw-semibold";
+                    feedback.textContent = "Pinned to matter.";
+                } else if (resp.status === 409) {
+                    feedback.className = "small pin-feedback text-warning-emphasis fw-semibold";
+                    feedback.textContent = data.detail || "Already pinned to this matter.";
+                } else {
+                    feedback.className = "small pin-feedback text-danger";
+                    feedback.textContent = data.detail || "Unable to pin section.";
+                }
+            } catch (err) {
+                feedback.className = "small pin-feedback text-danger";
+                feedback.textContent = "Network error while pinning section.";
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

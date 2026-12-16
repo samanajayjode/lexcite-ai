@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Research Note — {{ note.matter.name }} — {{ note.app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 no-print">
+    <div class="d-flex gap-2">
+        <a href="/matters/{{ note.matter.id }}" class="btn btn-sm lex-btn-outline">&larr; Back to Matter</a>
+        <a href="/matters" class="btn btn-sm lex-btn-outline">All Matters</a>
+    </div>
+    <button type="button" id="print-note-btn" class="btn btn-sm lex-btn-primary">
+        Print / Save as PDF
+    </button>
+</div>
+
+<article class="lex-note-sheet p-4 p-md-5 shadow-sm">
+    <!-- Memo Header -->
+    <header class="border-bottom pb-3 mb-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+            <div>
+                <div class="text-uppercase small fw-bold text-navy">{{ note.app_name }} &middot; Statutory Research Note</div>
+                <h1 class="h3 fw-bold text-navy mt-1 mb-1">{{ note.matter.name }}</h1>
+                {% if note.matter.description %}
+                <p class="text-dark mb-0">{{ note.matter.description }}</p>
+                {% endif %}
+            </div>
+            <div class="text-md-end small text-muted">
+                <div><strong>Research Date:</strong> {{ note.research_date }}</div>
+                <div><strong>Matter Created:</strong> {{ note.matter.created_at_display }}</div>
+                <div><strong>Questions:</strong> {{ note.matter.answer_count }} &middot; <strong>Pinned Sections:</strong> {{ note.matter.pinned_count }}</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section 1: Pinned Legal Sections -->
+    <section class="mb-4">
+        <h2 class="h5 fw-bold text-navy border-bottom pb-2 mb-3">1. Pinned Legal Sections</h2>
+        {% if note.pinned_sections %}
+        {% for pin in note.pinned_sections %}
+        <div class="lex-citation-item p-3 rounded-2 mb-3 lex-print-block">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
+                <strong class="text-navy">
+                    {% if pin.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ pin.section_number }}
+                    {% if pin.heading %}&mdash; {{ pin.heading }}{% endif %}
+                </strong>
+                <span class="small text-muted">{{ pin.source_location }}</span>
+            </div>
+            <div class="small fw-semibold text-dark mb-1">
+                {{ pin.document_title }} ({{ pin.authority }}{% if pin.publication_date %}, {{ pin.publication_date }}{% endif %})
+            </div>
+            {% if pin.version %}
+            <div class="small text-muted mb-2">{{ pin.version }}</div>
+            {% endif %}
+            <pre class="lex-verbatim mb-2">{{ pin.full_text }}</pre>
+            <div class="small no-print">
+                <a href="{{ pin.viewer_url }}">Open Stored Section &rarr;</a>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="small text-muted mb-0">No legal sections were pinned to this matter.</p>
+        {% endif %}
+    </section>
+
+    <!-- Section 2: Research Questions, Answers & Citations -->
+    <section class="mb-4">
+        <h2 class="h5 fw-bold text-navy border-bottom pb-2 mb-3">2. Research Questions &amp; Verified Answers</h2>
+        {% if note.questions_and_answers %}
+        {% for qa in note.questions_and_answers %}
+        <div class="border rounded-2 p-3 mb-4 lex-print-block">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <span class="badge {% if qa.answered %}lex-badge-verified{% else %}text-bg-danger{% endif %}">
+                    Question {{ qa.index }} &middot; {{ 'Verified Corpus Answer' if qa.answered else 'Corpus Refusal (' ~ qa.status ~ ')' }}
+                </span>
+                <span class="small text-muted">{{ qa.created_at_display }}</span>
+            </div>
+
+            <h3 class="h6 fw-bold text-navy mb-2">{{ qa.question }}</h3>
+
+            {% if qa.warnings %}
+            <div class="alert alert-warning border-warning-subtle small py-2 mb-2">
+                <strong>Commencement &amp; Version Notes:</strong>
+                {% for warn in qa.warnings %}
+                <div>{{ warn }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="mb-3 small text-dark">
+                {% for para in qa.answer_text.split('\n\n') %}
+                <p class="{% if loop.last %}mb-0{% endif %}">{{ para }}</p>
+                {% endfor %}
+            </div>
+
+            {% if qa.claims %}
+            <div class="mb-3">
+                <div class="text-uppercase small fw-bold text-muted mb-1">Quoted Statutory Support</div>
+                {% for claim in qa.claims %}
+                <div class="bg-light border rounded-2 p-2 mb-2 small">
+                    <div class="fw-semibold text-navy">{{ claim.citation_label }}</div>
+                    <blockquote class="fst-italic mb-0 mt-1 border-start border-3 border-primary ps-2">
+                        &ldquo;{{ claim.supporting_passage }}&rdquo;
+                    </blockquote>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if qa.citations %}
+            <div>
+                <div class="text-uppercase small fw-bold text-muted mb-2">Exact Verified Citations &amp; Source Text</div>
+                {% for cit in qa.citations %}
+                <div class="lex-citation-item p-3 rounded-2 mb-2">
+                    <div class="d-flex justify-content-between flex-wrap gap-2 small mb-1">
+                        <strong class="text-navy">
+                            {% if cit.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ cit.section_number }}
+                            {% if cit.heading %}&mdash; {{ cit.heading }}{% endif %}
+                        </strong>
+                        <span class="text-muted">{{ cit.source_location }}</span>
+                    </div>
+                    <div class="small text-dark mb-2">
+                        Source Document: {{ cit.document_title }}
+                        {% if cit.authority %} &middot; {{ cit.authority }}{% endif %}
+                        {% if cit.publication_date %} &middot; {{ cit.publication_date }}{% endif %}
+                    </div>
+                    {% if cit.full_text %}
+                    <pre class="lex-verbatim mb-0">{{ cit.full_text }}</pre>
+                    {% elif cit.excerpt %}
+                    <pre class="lex-verbatim mb-0">{{ cit.excerpt }}</pre>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% elif qa.closest_sections %}
+            <div>
+                <div class="text-uppercase small fw-bold text-muted mb-1">Closest Stored Sections (Reference Only — Not Sufficient to Answer)</div>
+                {% for close in qa.closest_sections %}
+                <div class="small text-dark border-top pt-2 mt-1">
+                    <strong>{% if close.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ close.section_number }}</strong>
+                    &mdash; {{ close.document_title }} ({{ close.source_location }}): {{ close.excerpt }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="small text-muted mb-0">No research questions have been recorded in this matter yet.</p>
+        {% endif %}
+    </section>
+
+    <!-- Section 3: Source Document Provenance -->
+    <section>
+        <h2 class="h5 fw-bold text-navy border-bottom pb-2 mb-3">3. Referenced Official Source Documents</h2>
+        {% if note.source_documents %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered small align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Document Title</th>
+                        <th>Type</th>
+                        <th>Authority</th>
+                        <th>Publication Date</th>
+                        <th>Version / Provenance Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in note.source_documents %}
+                    <tr>
+                        <td class="fw-semibold text-navy">{{ doc.title }}</td>
+                        <td>{{ doc.document_type }}</td>
+                        <td>{{ doc.authority }}</td>
+                        <td>{{ doc.publication_date or 'Not specified' }}</td>
+                        <td>{{ doc.version or 'Not specified' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="small text-muted mb-0">No source documents referenced yet.</p>
+        {% endif %}
+    </section>
+</article>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const printBtn = document.getElementById("print-note-btn");
+    if (printBtn) {
+        printBtn.addEventListener("click", function () {
+            window.print();
+        });
+    }
+});
+</script>
+{% endblock %}
