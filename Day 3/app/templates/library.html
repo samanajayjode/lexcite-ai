@@ -1,0 +1,610 @@
+{% extends "base.html" %}
+
+{% block title %}Legal Library Browser — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-navy mb-1">Official Legal Library Browser</h1>
+        <p class="text-muted small mb-0">
+            Browse stored Acts, Rules, Notifications, and Corrigenda directly from the SQLite corpus. Search by section number, heading, or keywords.
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/" class="btn btn-sm lex-btn-outline">&larr; Research Console</a>
+        <a href="/matters" class="btn btn-sm lex-btn-primary">Research Matters</a>
+    </div>
+</div>
+
+<!-- Search & Filter Toolbar -->
+<section class="card lex-card mb-4">
+    <div class="card-body p-3">
+        <form id="library-filter-form" action="/library" method="get" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <label for="library-search-input" class="visually-hidden">Search sections by number, heading, or keyword</label>
+                <input
+                    id="library-search-input"
+                    name="q"
+                    type="text"
+                    class="form-control lex-input"
+                    placeholder="Search section no. (e.g. 43, 3A), heading, or keywords..."
+                    value="{{ initial_query }}"
+                >
+            </div>
+            <div class="col-md-4">
+                <label for="library-doc-filter" class="visually-hidden">Filter by legal document</label>
+                <select id="library-doc-filter" name="document_id" class="form-select lex-input">
+                    <option value="">All Documents ({{ corpus|length }})</option>
+                    {% for doc in corpus %}
+                    <option value="{{ doc.id }}" {% if initial_document_id == doc.id %}selected{% endif %}>
+                        {{ doc.title }} ({{ doc.section_count }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3 d-flex gap-2">
+                <button type="submit" id="library-search-btn" class="btn lex-btn-primary flex-grow-1">Filter</button>
+                <button type="button" id="library-reset-btn" class="btn lex-btn-outline">Reset</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<div class="row g-4">
+    <!-- Left Column: Expandable / Collapsible Document & Section Tree -->
+    <div class="col-lg-5">
+        <section class="card lex-card">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <span class="fw-semibold text-navy">Corpus Tree</span>
+                    <span id="library-match-summary" class="small text-muted ms-2">
+                        {{ library_tree.total_documents }} {{ 'document' if library_tree.total_documents == 1 else 'documents' }} &middot; {{ library_tree.total_sections }} {{ 'section' if library_tree.total_sections == 1 else 'sections' }}
+                    </span>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Expand or collapse documents">
+                    <button type="button" id="expand-all-btn" class="btn lex-btn-outline">Expand All</button>
+                    <button type="button" id="collapse-all-btn" class="btn lex-btn-outline">Collapse All</button>
+                </div>
+            </div>
+
+            <!-- Tree Loading State -->
+            <div id="library-loading" class="d-none align-items-center gap-2 p-3 border-bottom lex-loading" role="status">
+                <div class="spinner-border spinner-border-sm text-navy" aria-hidden="true"></div>
+                <span class="small fw-medium text-navy">Searching stored statutory sections...</span>
+            </div>
+
+            <!-- Tree Error State -->
+            <div id="library-error" class="alert alert-danger m-3 small d-none" role="alert"></div>
+
+            <!-- Tree Empty State -->
+            <div id="library-empty" class="p-4 text-center {% if library_tree.documents %}d-none{% endif %}">
+                <p class="fw-semibold text-navy mb-1">No Matching Documents or Sections</p>
+                <p class="small text-muted mb-2">
+                    Try another section number, statutory heading, or keyword, or reset filters to browse the full corpus.
+                </p>
+                <button type="button" id="empty-reset-btn" class="btn btn-sm lex-btn-outline">Show All Documents</button>
+            </div>
+
+            <div id="library-tree-container" class="lex-library-scroll">
+                {% for doc in library_tree.documents %}
+                {% set should_expand = (initial_query != '') or (initial_document_id == doc.id) or (initial_section and initial_section.document_id == doc.id) or (loop.first and not initial_section) %}
+                <div class="border-bottom" data-doc-id="{{ doc.id }}">
+                    <button
+                        type="button"
+                        class="w-100 text-start border-0 p-3 lex-tree-doc-header d-flex justify-content-between align-items-start gap-2 tree-toggle-btn"
+                        data-target="#doc-tree-{{ doc.id }}"
+                        aria-expanded="{{ 'true' if should_expand else 'false' }}"
+                    >
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="badge lex-badge-navy">{{ doc.document_type }}</span>
+                                <span class="small text-muted">{{ doc.publication_date or 'Gazette record' }}</span>
+                            </div>
+                            <div class="fw-semibold text-navy small">{{ doc.title }}</div>
+                            <div class="small text-muted">{{ doc.authority }}</div>
+                        </div>
+                        <div class="text-end flex-shrink-0">
+                            <span class="badge text-bg-light border text-navy">
+                                {{ doc.matching_section_count }}{% if initial_query %}/{{ doc.total_section_count }}{% endif %}
+                            </span>
+                            <div class="small text-muted mt-1 tree-chevron">{{ '▼' if should_expand else '▶' }}</div>
+                        </div>
+                    </button>
+                    <div id="doc-tree-{{ doc.id }}" class="{% if not should_expand %}d-none{% endif %} bg-white">
+                        {% if doc.sections %}
+                        <div class="list-group list-group-flush">
+                            {% for sec in doc.sections %}
+                            {% set is_selected = initial_section and initial_section.id == sec.id %}
+                            <button
+                                type="button"
+                                class="list-group-item list-group-item-action py-2 px-3 lex-tree-section-btn {% if is_selected %}active{% endif %}"
+                                data-section-id="{{ sec.id }}"
+                            >
+                                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                    <span class="fw-semibold small">
+                                        {% if doc.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ sec.section_number }}
+                                    </span>
+                                    <span class="small text-muted">{{ sec.source_location }}</span>
+                                </div>
+                                {% if sec.heading %}
+                                <div class="small text-truncate">{{ sec.heading }}</div>
+                                {% endif %}
+                            </button>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="p-3 small text-muted">
+                            No searchable sections stored ({{ doc.processing_status }}).
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Column: Selected Section Detail & Complete Original Legal Text -->
+    <div class="col-lg-7">
+        <section class="card lex-card">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Original Stored Provision</span>
+                <span class="badge lex-badge-verified">Direct SQLite Corpus Record</span>
+            </div>
+
+            <!-- Section Loading State -->
+            <div id="section-loading" class="d-none align-items-center gap-2 p-4 lex-loading" role="status">
+                <div class="spinner-border spinner-border-sm text-navy" aria-hidden="true"></div>
+                <span class="small fw-medium text-navy">Loading statutory text from database...</span>
+            </div>
+
+            <!-- Section Error State -->
+            <div id="section-error" class="alert alert-danger m-3 small d-none" role="alert"></div>
+
+            <!-- Section Empty State -->
+            <div id="section-empty" class="p-5 text-center {% if initial_section %}d-none{% endif %}">
+                <div class="lex-empty-icon mx-auto mb-3">&sect;</div>
+                <h2 class="h6 fw-bold text-navy mb-1">Select a Section or Rule</h2>
+                <p class="small text-muted mb-0">
+                    Expand any Act or Rule in the corpus tree on the left to inspect its complete verbatim statutory text and provenance metadata.
+                </p>
+            </div>
+
+            <!-- Section Detail Content -->
+            <div id="section-detail-body" class="card-body p-4 {% if not initial_section %}d-none{% endif %}">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span id="detail-doc-type" class="badge lex-badge-navy">{{ initial_section.document_type if initial_section else '' }}</span>
+                            <span id="detail-source-loc" class="badge text-bg-light border text-navy">{{ initial_section.source_location if initial_section else '' }}</span>
+                        </div>
+                        <h2 id="detail-section-title" class="h5 fw-bold text-navy mb-1">
+                            {% if initial_section %}
+                            {% if initial_section.document_type == 'Rules' %}Rule{% else %}Section{% endif %} {{ initial_section.section_number }}
+                            {% if initial_section.heading %}&mdash; {{ initial_section.heading }}{% endif %}
+                            {% endif %}
+                        </h2>
+                        <div id="detail-doc-title" class="small fw-semibold text-dark">
+                            {{ initial_section.document_title if initial_section else '' }}
+                        </div>
+                    </div>
+                    <a
+                        id="detail-viewer-link"
+                        href="{{ initial_section.viewer_url if initial_section else '#' }}"
+                        class="btn btn-sm lex-btn-outline"
+                    >
+                        Open Full Document
+                    </a>
+                </div>
+
+                <!-- Document Metadata Box -->
+                <div class="row g-2 small bg-light rounded-2 p-3 border mb-3">
+                    <div class="col-md-6">
+                        <span class="text-muted d-block">Issuing Authority</span>
+                        <span id="detail-authority" class="fw-medium text-navy">{{ initial_section.authority if initial_section else '' }}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <span class="text-muted d-block">Publication Date</span>
+                        <span id="detail-pub-date" class="fw-medium text-navy">{{ (initial_section.publication_date or 'Not specified') if initial_section else '' }}</span>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-muted d-block">Version / Amendment / Commencement Note</span>
+                        <span id="detail-version" class="text-dark">{{ (initial_section.version or 'Not specified') if initial_section else '' }}</span>
+                    </div>
+                    <div class="col-12">
+                        <span class="text-muted d-block">Official Source URL</span>
+                        <a
+                            id="detail-source-url"
+                            href="{{ initial_section.source_url if initial_section else '#' }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-break"
+                        >{{ initial_section.source_url if initial_section else '' }}</a>
+                    </div>
+                </div>
+
+                <!-- Pin to Matter Bar -->
+                <div class="p-3 rounded-2 border bg-white mb-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <span class="small fw-semibold text-navy">Pin Section to Research Matter</span>
+                        {% if matters %}
+                        <div class="d-flex gap-2 align-items-center flex-grow-1 justify-content-end" style="max-width: 420px;">
+                            <select id="library-pin-matter" class="form-select form-select-sm lex-input" aria-label="Select research matter">
+                                {% for matter in matters %}
+                                <option value="{{ matter.id }}">{{ matter.name }}</option>
+                                {% endfor %}
+                            </select>
+                            <button
+                                type="button"
+                                id="library-pin-btn"
+                                class="btn btn-sm lex-btn-primary text-nowrap"
+                                data-section-id="{{ initial_section.id if initial_section else '' }}"
+                            >
+                                Pin Section
+                            </button>
+                        </div>
+                        {% else %}
+                        <a href="/matters" class="btn btn-sm lex-btn-outline">Create a Matter to Pin Sections</a>
+                        {% endif %}
+                    </div>
+                    <div id="library-pin-feedback" class="small mt-2 d-none"></div>
+                </div>
+
+                <!-- Complete Stored Legal Text -->
+                <div>
+                    <div class="text-uppercase small fw-bold text-muted mb-2">Complete Original Statutory Text</div>
+                    <pre id="detail-full-text" class="lex-verbatim mb-0">{{ initial_section.full_text if initial_section else '' }}</pre>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const filterForm = document.getElementById("library-filter-form");
+    const searchInput = document.getElementById("library-search-input");
+    const docFilter = document.getElementById("library-doc-filter");
+    const resetBtn = document.getElementById("library-reset-btn");
+    const emptyResetBtn = document.getElementById("empty-reset-btn");
+    const expandAllBtn = document.getElementById("expand-all-btn");
+    const collapseAllBtn = document.getElementById("collapse-all-btn");
+
+    const treeLoading = document.getElementById("library-loading");
+    const treeError = document.getElementById("library-error");
+    const treeEmpty = document.getElementById("library-empty");
+    const treeContainer = document.getElementById("library-tree-container");
+    const matchSummary = document.getElementById("library-match-summary");
+
+    const secLoading = document.getElementById("section-loading");
+    const secError = document.getElementById("section-error");
+    const secEmpty = document.getElementById("section-empty");
+    const secDetailBody = document.getElementById("section-detail-body");
+
+    const pinBtn = document.getElementById("library-pin-btn");
+    const pinMatterSelect = document.getElementById("library-pin-matter");
+    const pinFeedback = document.getElementById("library-pin-feedback");
+
+    let activeSectionId = pinBtn && pinBtn.getAttribute("data-section-id")
+        ? Number(pinBtn.getAttribute("data-section-id"))
+        : null;
+
+    function bindTreeInteractions() {
+        treeContainer.querySelectorAll(".tree-toggle-btn").forEach(function (toggle) {
+            toggle.addEventListener("click", function () {
+                const targetSel = toggle.getAttribute("data-target");
+                const panel = targetSel ? treeContainer.querySelector(targetSel) : null;
+                if (!panel) return;
+                const isHidden = panel.classList.contains("d-none");
+                panel.classList.toggle("d-none", !isHidden);
+                toggle.setAttribute("aria-expanded", isHidden ? "true" : "false");
+                const chevron = toggle.querySelector(".tree-chevron");
+                if (chevron) chevron.textContent = isHidden ? "▼" : "▶";
+            });
+        });
+
+        treeContainer.querySelectorAll(".lex-tree-section-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const sectionId = Number(btn.getAttribute("data-section-id"));
+                if (sectionId) {
+                    loadSectionDetail(sectionId);
+                }
+            });
+        });
+    }
+
+    function renderTree(data) {
+        treeContainer.innerHTML = "";
+        const docWord = data.total_documents === 1 ? "document" : "documents";
+        const secWord = data.total_sections === 1 ? "section" : "sections";
+        matchSummary.textContent = data.total_documents + " " + docWord + " · " + data.total_sections + " " + secWord;
+        if (!data.documents || data.documents.length === 0) {
+            treeEmpty.classList.remove("d-none");
+            return;
+        }
+        treeEmpty.classList.add("d-none");
+
+        const hasQuery = Boolean(data.query);
+        data.documents.forEach(function (doc, idx) {
+            const shouldExpand = hasQuery || Boolean(data.document_id) || idx === 0;
+            const wrapper = document.createElement("div");
+            wrapper.className = "border-bottom";
+            wrapper.setAttribute("data-doc-id", String(doc.id));
+
+            const toggleBtn = document.createElement("button");
+            toggleBtn.type = "button";
+            toggleBtn.className = "w-100 text-start border-0 p-3 lex-tree-doc-header d-flex justify-content-between align-items-start gap-2 tree-toggle-btn";
+            toggleBtn.setAttribute("data-target", "#doc-tree-" + doc.id);
+            toggleBtn.setAttribute("aria-expanded", shouldExpand ? "true" : "false");
+
+            const leftDiv = document.createElement("div");
+            const badgeRow = document.createElement("div");
+            badgeRow.className = "d-flex align-items-center gap-2 mb-1";
+            const typeBadge = document.createElement("span");
+            typeBadge.className = "badge lex-badge-navy";
+            typeBadge.textContent = doc.document_type;
+            const dateSpan = document.createElement("span");
+            dateSpan.className = "small text-muted";
+            dateSpan.textContent = doc.publication_date || "Gazette record";
+            badgeRow.appendChild(typeBadge);
+            badgeRow.appendChild(dateSpan);
+
+            const titleDiv = document.createElement("div");
+            titleDiv.className = "fw-semibold text-navy small";
+            titleDiv.textContent = doc.title;
+
+            const authDiv = document.createElement("div");
+            authDiv.className = "small text-muted";
+            authDiv.textContent = doc.authority;
+
+            leftDiv.appendChild(badgeRow);
+            leftDiv.appendChild(titleDiv);
+            leftDiv.appendChild(authDiv);
+
+            const rightDiv = document.createElement("div");
+            rightDiv.className = "text-end flex-shrink-0";
+            const countBadge = document.createElement("span");
+            countBadge.className = "badge text-bg-light border text-navy";
+            countBadge.textContent = hasQuery
+                ? doc.matching_section_count + "/" + doc.total_section_count
+                : String(doc.matching_section_count);
+            const chev = document.createElement("div");
+            chev.className = "small text-muted mt-1 tree-chevron";
+            chev.textContent = shouldExpand ? "▼" : "▶";
+            rightDiv.appendChild(countBadge);
+            rightDiv.appendChild(chev);
+
+            toggleBtn.appendChild(leftDiv);
+            toggleBtn.appendChild(rightDiv);
+            wrapper.appendChild(toggleBtn);
+
+            const panel = document.createElement("div");
+            panel.id = "doc-tree-" + doc.id;
+            panel.className = (shouldExpand ? "" : "d-none ") + "bg-white";
+
+            if (doc.sections && doc.sections.length > 0) {
+                const list = document.createElement("div");
+                list.className = "list-group list-group-flush";
+                doc.sections.forEach(function (sec) {
+                    const secBtn = document.createElement("button");
+                    secBtn.type = "button";
+                    secBtn.className = "list-group-item list-group-item-action py-2 px-3 lex-tree-section-btn"
+                        + (activeSectionId === sec.id ? " active" : "");
+                    secBtn.setAttribute("data-section-id", String(sec.id));
+
+                    const topRow = document.createElement("div");
+                    topRow.className = "d-flex justify-content-between align-items-baseline gap-2";
+                    const numSpan = document.createElement("span");
+                    numSpan.className = "fw-semibold small";
+                    const prefix = doc.document_type === "Rules" ? "Rule" : "Section";
+                    numSpan.textContent = prefix + " " + sec.section_number;
+                    const locSpan = document.createElement("span");
+                    locSpan.className = "small text-muted";
+                    locSpan.textContent = sec.source_location;
+                    topRow.appendChild(numSpan);
+                    topRow.appendChild(locSpan);
+                    secBtn.appendChild(topRow);
+
+                    if (sec.heading) {
+                        const headDiv = document.createElement("div");
+                        headDiv.className = "small text-truncate";
+                        headDiv.textContent = sec.heading;
+                        secBtn.appendChild(headDiv);
+                    }
+                    list.appendChild(secBtn);
+                });
+                panel.appendChild(list);
+            } else {
+                const note = document.createElement("div");
+                note.className = "p-3 small text-muted";
+                note.textContent = "No searchable sections stored (" + doc.processing_status + ").";
+                panel.appendChild(note);
+            }
+
+            wrapper.appendChild(panel);
+            treeContainer.appendChild(wrapper);
+        });
+
+        bindTreeInteractions();
+    }
+
+    async function refreshLibraryTree() {
+        treeError.classList.add("d-none");
+        treeLoading.classList.remove("d-none");
+        treeLoading.classList.add("d-flex");
+
+        const params = new URLSearchParams();
+        const qVal = searchInput.value.trim();
+        const docVal = docFilter.value.trim();
+        if (qVal) params.set("q", qVal);
+        if (docVal) params.set("document_id", docVal);
+
+        try {
+            const resp = await fetch("/api/library?" + params.toString());
+            if (!resp.ok) {
+                throw new Error("Server returned HTTP " + resp.status);
+            }
+            const data = await resp.json();
+            renderTree(data);
+
+            const pageUrl = new URL(window.location.href);
+            if (qVal) pageUrl.searchParams.set("q", qVal);
+            else pageUrl.searchParams.delete("q");
+            if (docVal) pageUrl.searchParams.set("document_id", docVal);
+            else pageUrl.searchParams.delete("document_id");
+            window.history.replaceState({}, "", pageUrl.toString());
+        } catch (err) {
+            treeError.textContent = "Failed to load legal library tree: " + err.message;
+            treeError.classList.remove("d-none");
+        } finally {
+            treeLoading.classList.add("d-none");
+            treeLoading.classList.remove("d-flex");
+        }
+    }
+
+    async function loadSectionDetail(sectionId) {
+        activeSectionId = sectionId;
+        treeContainer.querySelectorAll(".lex-tree-section-btn").forEach(function (btn) {
+            btn.classList.toggle("active", Number(btn.getAttribute("data-section-id")) === sectionId);
+        });
+
+        secError.classList.add("d-none");
+        secEmpty.classList.add("d-none");
+        secDetailBody.classList.add("d-none");
+        secLoading.classList.remove("d-none");
+        secLoading.classList.add("d-flex");
+        if (pinFeedback) {
+            pinFeedback.classList.add("d-none");
+        }
+
+        try {
+            const resp = await fetch("/api/sections/" + sectionId);
+            if (!resp.ok) {
+                const errPayload = await resp.json().catch(function () { return {}; });
+                throw new Error(errPayload.detail || "Unable to load stored section.");
+            }
+            const sec = await resp.json();
+            const prefix = sec.document_type === "Rules" ? "Rule" : "Section";
+
+            document.getElementById("detail-doc-type").textContent = sec.document_type || "";
+            document.getElementById("detail-source-loc").textContent = sec.source_location || "";
+            document.getElementById("detail-section-title").textContent =
+                prefix + " " + sec.section_number + (sec.heading ? " — " + sec.heading : "");
+            document.getElementById("detail-doc-title").textContent = sec.document_title || "";
+            document.getElementById("detail-viewer-link").setAttribute("href", sec.viewer_url || "#");
+            document.getElementById("detail-authority").textContent = sec.authority || "";
+            document.getElementById("detail-pub-date").textContent = sec.publication_date || "Not specified";
+            document.getElementById("detail-version").textContent = sec.version || "Not specified";
+
+            const srcLink = document.getElementById("detail-source-url");
+            srcLink.setAttribute("href", sec.source_url || "#");
+            srcLink.textContent = sec.source_url || "";
+
+            document.getElementById("detail-full-text").textContent = sec.full_text || "";
+            if (pinBtn) {
+                pinBtn.setAttribute("data-section-id", String(sec.id));
+            }
+
+            secDetailBody.classList.remove("d-none");
+
+            const pageUrl = new URL(window.location.href);
+            pageUrl.searchParams.set("section_id", String(sec.id));
+            window.history.replaceState({}, "", pageUrl.toString());
+        } catch (err) {
+            secError.textContent = err.message;
+            secError.classList.remove("d-none");
+        } finally {
+            secLoading.classList.add("d-none");
+            secLoading.classList.remove("d-flex");
+        }
+    }
+
+    bindTreeInteractions();
+
+    if (filterForm) {
+        filterForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            refreshLibraryTree();
+        });
+    }
+    if (docFilter) {
+        docFilter.addEventListener("change", function () {
+            refreshLibraryTree();
+        });
+    }
+    [resetBtn, emptyResetBtn].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener("click", function () {
+            searchInput.value = "";
+            docFilter.value = "";
+            refreshLibraryTree();
+        });
+    });
+
+    if (expandAllBtn) {
+        expandAllBtn.addEventListener("click", function () {
+            treeContainer.querySelectorAll("[id^='doc-tree-']").forEach(function (el) {
+                el.classList.remove("d-none");
+            });
+            treeContainer.querySelectorAll(".tree-toggle-btn").forEach(function (btn) {
+                btn.setAttribute("aria-expanded", "true");
+                const c = btn.querySelector(".tree-chevron");
+                if (c) c.textContent = "▼";
+            });
+        });
+    }
+
+    if (collapseAllBtn) {
+        collapseAllBtn.addEventListener("click", function () {
+            treeContainer.querySelectorAll("[id^='doc-tree-']").forEach(function (el) {
+                el.classList.add("d-none");
+            });
+            treeContainer.querySelectorAll(".tree-toggle-btn").forEach(function (btn) {
+                btn.setAttribute("aria-expanded", "false");
+                const c = btn.querySelector(".tree-chevron");
+                if (c) c.textContent = "▶";
+            });
+        });
+    }
+
+    if (pinBtn && pinMatterSelect && pinFeedback) {
+        pinBtn.addEventListener("click", async function () {
+            const sectionId = Number(pinBtn.getAttribute("data-section-id"));
+            const threadId = Number(pinMatterSelect.value);
+            if (!sectionId || !threadId) return;
+
+            pinBtn.disabled = true;
+            pinFeedback.className = "small mt-2 text-muted";
+            pinFeedback.textContent = "Pinning section to matter...";
+            pinFeedback.classList.remove("d-none");
+
+            try {
+                const resp = await fetch("/api/threads/" + threadId + "/pins", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ section_id: sectionId })
+                });
+                const payload = await resp.json();
+                if (resp.ok) {
+                    pinFeedback.className = "small mt-2 text-success fw-semibold";
+                    pinFeedback.textContent = "Pinned to selected matter. Open Research Matters to view all pinned sections.";
+                } else if (resp.status === 409) {
+                    pinFeedback.className = "small mt-2 text-warning-emphasis fw-semibold";
+                    pinFeedback.textContent = payload.detail || "Already pinned to this matter.";
+                } else {
+                    pinFeedback.className = "small mt-2 text-danger";
+                    pinFeedback.textContent = payload.detail || "Unable to pin section.";
+                }
+            } catch (err) {
+                pinFeedback.className = "small mt-2 text-danger";
+                pinFeedback.textContent = "Network error while pinning section.";
+            } finally {
+                pinBtn.disabled = false;
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

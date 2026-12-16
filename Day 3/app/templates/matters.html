@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Research Matters — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="h4 fw-bold text-navy mb-1">Research Threads &amp; Client Matters</h1>
+        <p class="text-muted small mb-0">
+            Organize legal questions, verified citations, pinned statutory sections, and printable research notes by matter.
+        </p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/" class="btn btn-sm lex-btn-outline">&larr; Research Console</a>
+        <a href="/library" class="btn btn-sm lex-btn-outline">Legal Library</a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Left Column: Create Matter Form -->
+    <div class="col-lg-4">
+        <section class="card lex-card">
+            <div class="card-header lex-card-header">
+                <span class="fw-semibold text-navy">Create New Research Matter</span>
+            </div>
+            <div class="card-body p-4">
+                {% if error_message %}
+                <div class="alert alert-danger small py-2 mb-3" role="alert">{{ error_message }}</div>
+                {% endif %}
+                <form action="/matters" method="post">
+                    <div class="mb-3">
+                        <label for="matter-name-input" class="form-label small fw-semibold text-navy">
+                            Matter Name <span class="text-danger">*</span>
+                        </label>
+                        <input
+                            id="matter-name-input"
+                            name="name"
+                            type="text"
+                            class="form-control lex-input"
+                            placeholder="e.g., DPDP Safeguards Compliance Review"
+                            required
+                        >
+                    </div>
+                    <div class="mb-3">
+                        <label for="matter-desc-input" class="form-label small fw-semibold text-navy">
+                            Description (Optional)
+                        </label>
+                        <textarea
+                            id="matter-desc-input"
+                            name="description"
+                            rows="3"
+                            class="form-control lex-input"
+                            placeholder="Scope, client context, or statutory issues under review..."
+                        ></textarea>
+                    </div>
+                    <button type="submit" class="btn lex-btn-primary w-100">Create Matter</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Right Column: Saved Matters List -->
+    <div class="col-lg-8">
+        <section class="card lex-card">
+            <div class="card-header lex-card-header d-flex justify-content-between align-items-center">
+                <span class="fw-semibold text-navy">Saved Research Matters</span>
+                <span class="badge lex-badge-navy">{{ matters|length }} Saved</span>
+            </div>
+            <div class="card-body p-4">
+                {% if matters %}
+                <div class="d-grid gap-3">
+                    {% for matter in matters %}
+                    <article class="lex-citation-item p-3 rounded-2" data-matter-id="{{ matter.id }}">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                            <div>
+                                <h2 class="h6 fw-bold text-navy mb-1">
+                                    <a href="/matters/{{ matter.id }}" class="text-decoration-none text-navy">
+                                        {{ matter.name }}
+                                    </a>
+                                </h2>
+                                {% if matter.description %}
+                                <p class="small text-dark mb-1">{{ matter.description }}</p>
+                                {% endif %}
+                                <div class="small text-muted">
+                                    Updated: {{ matter.updated_at_display }} &middot; Created: {{ matter.created_at_display }}
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <span class="badge text-bg-light border text-navy">{{ matter.answer_count }} Q&amp;A</span>
+                                <span class="badge text-bg-light border text-navy">{{ matter.pinned_count }} Pinned</span>
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 pt-2 border-top">
+                            <a href="/matters/{{ matter.id }}" class="btn btn-sm lex-btn-primary">Open Matter</a>
+                            <a href="/matters/{{ matter.id }}/note" class="btn btn-sm lex-btn-outline">Printable Note</a>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-danger ms-auto delete-matter-trigger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteMatterModal"
+                                data-matter-id="{{ matter.id }}"
+                                data-matter-name="{{ matter.name }}"
+                            >
+                                Delete Matter
+                            </button>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center p-4">
+                    <div class="lex-empty-icon mx-auto mb-3">&sect;</div>
+                    <h2 class="h6 fw-bold text-navy mb-1">No Research Matters Created Yet</h2>
+                    <p class="small text-muted mb-0">
+                        Create a research matter on the left to organize statutory Q&amp;A sessions, pin legal sections, and export printable research notes.
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteMatterModal" tabindex="-1" aria-labelledby="deleteMatterModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h6 fw-bold text-navy" id="deleteMatterModalLabel">Confirm Delete Matter</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body small">
+                Are you sure you want to permanently delete <strong id="delete-matter-name">this matter</strong> along with its saved Q&amp;A history and pinned sections?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm lex-btn-outline" data-bs-dismiss="modal">Cancel</button>
+                <form id="delete-matter-form" action="#" method="post">
+                    <button type="submit" class="btn btn-sm btn-danger">Delete Matter</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const modalEl = document.getElementById("deleteMatterModal");
+    if (!modalEl) return;
+    modalEl.addEventListener("show.bs.modal", function (event) {
+        const trigger = event.relatedTarget;
+        if (!trigger) return;
+        const matterId = trigger.getAttribute("data-matter-id");
+        const matterName = trigger.getAttribute("data-matter-name");
+        document.getElementById("delete-matter-name").textContent = matterName || "this matter";
+        document.getElementById("delete-matter-form").setAttribute("action", "/matters/" + matterId + "/delete");
+    });
+});
+</script>
+{% endblock %}
