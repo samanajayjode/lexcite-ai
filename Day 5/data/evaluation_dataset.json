@@ -1,0 +1,526 @@
+{
+  "dataset_name": "LexCite AI Day 3 Evaluation Dataset",
+  "version": "1.0.0",
+  "corpus_scope": [
+    "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+    "Digital Personal Data Protection Act, 2023",
+    "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+    "Digital Personal Data Protection Rules, 2025",
+    "Official Commencement Notifications, Corrigenda, Removal of Difficulties Order, and Jan Vishwas Amendments"
+  ],
+  "questions": [
+    {
+      "question_id": "EVAL-01",
+      "category": "IT Act offences",
+      "question": "What offence and punishment are prescribed for tampering with computer source documents under the Information Technology Act, 2000?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [65],
+      "expected_section_numbers": ["65"],
+      "expected_headings": ["Tampering with computer source documents"],
+      "relevance_explanation": "Section 65 defines the offence and punishment for knowingly or intentionally concealing, destroying, or altering computer source code required to be kept or maintained by law."
+    },
+    {
+      "question_id": "EVAL-02",
+      "category": "IT Act offences",
+      "question": "How does Section 66 of the Information Technology Act, 2000 define hacking with a computer system?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [66],
+      "expected_section_numbers": ["66"],
+      "expected_headings": ["Hacking with computer system"],
+      "relevance_explanation": "Section 66 (original 2000 text stored in the corpus) defines hacking with a computer system and the associated criminal liability."
+    },
+    {
+      "question_id": "EVAL-03",
+      "category": "IT Act offences",
+      "question": "What does Section 67 of the Information Technology Act, 2000 prohibit regarding publishing obscene information in electronic form?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [67],
+      "expected_section_numbers": ["67"],
+      "expected_headings": ["Publishing of information which is obscene in electronic form"],
+      "relevance_explanation": "Section 67 directly prescribes punishment for publishing or transmitting obscene material in electronic form."
+    },
+    {
+      "question_id": "EVAL-04",
+      "category": "IT Act offences",
+      "question": "Does the Information Technology Act, 2000 apply to offences committed outside India and when are companies liable?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [75, 85],
+      "expected_section_numbers": ["75", "85"],
+      "expected_headings": [
+        "Act to apply for offence or contravention commited outside India",
+        "Offences by companies"
+      ],
+      "relevance_explanation": "Section 75 establishes extraterritorial application where a computer or network in India is involved, and Section 85 governs liability for offences by companies."
+    },
+    {
+      "question_id": "EVAL-05",
+      "category": "Penalties and compensation",
+      "question": "What does Section 43 of the Information Technology Act, 2000 address regarding penalty for damage to a computer or computer system?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [43],
+      "expected_section_numbers": ["43"],
+      "expected_headings": ["Penalty for damage to computer, computer system, etc"],
+      "relevance_explanation": "Section 43 lists unauthorised access, downloading, virus introduction, damage, disruption, and denial of access acts triggering liability to pay damages."
+    },
+    {
+      "question_id": "EVAL-06",
+      "category": "Penalties and compensation",
+      "question": "What penalties apply under the Information Technology Act, 2000 for failure to furnish returns or where no separate penalty is provided?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [44, 45],
+      "expected_section_numbers": ["44", "45"],
+      "expected_headings": [
+        "Penalty for failure to furnish information return, etc",
+        "Residuary penalty"
+      ],
+      "relevance_explanation": "Section 44 imposes penalties for failing to furnish required documents, returns, or books, while Section 45 sets the residuary penalty for contraventions without specific penalties."
+    },
+    {
+      "question_id": "EVAL-07",
+      "category": "Penalties and compensation",
+      "question": "Who adjudicates contraventions under Chapter IX of the IT Act, 2000 and what factors must be taken into account when determining compensation?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [46, 47],
+      "expected_section_numbers": ["46", "47"],
+      "expected_headings": [
+        "Power to adjudicate",
+        "Factors to be taken into account by the adjudicating officer"
+      ],
+      "relevance_explanation": "Section 46 empowers the Central Government to appoint an adjudicating officer, and Section 47 enumerates factors such as unfair gain, loss, and repetitive nature."
+    },
+    {
+      "question_id": "EVAL-08",
+      "category": "Penalties and compensation",
+      "question": "How are monetary penalties imposed and quantified under Section 33 and the Schedule of the Digital Personal Data Protection Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [131, 143],
+      "expected_section_numbers": ["33", "The Schedule"],
+      "expected_headings": ["Penalties", "The Schedule"],
+      "relevance_explanation": "Section 33 authorizes the Board to impose monetary penalties as specified in The Schedule and details the factors determining penalty amounts."
+    },
+    {
+      "question_id": "EVAL-09",
+      "category": "Penalties and compensation",
+      "question": "What penalty amendments to the Information Technology Act, 2000 are contained in Serial 32 of the Jan Vishwas (Amendment of Provisions) Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 9,
+      "expected_document": "Jan Vishwas (Amendment of Provisions) Act, 2023 — IT Act Amendments (Serial 32)",
+      "expected_section_ids": [202],
+      "expected_section_numbers": ["Serial 32"],
+      "expected_headings": ["Amendments to the Information Technology Act, 2000 (21 of 2000)"],
+      "relevance_explanation": "Serial 32 of the Jan Vishwas Act, 2023 specifies amendments to penalties and provisions across sections of the IT Act, 2000."
+    },
+    {
+      "question_id": "EVAL-10",
+      "category": "Intermediary obligations",
+      "question": "Under Section 79 of the Information Technology Act, 2000, when are network service providers exempt from liability for third-party information?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [79],
+      "expected_section_numbers": ["79"],
+      "expected_headings": ["Network service providers not to be liable in certain cases"],
+      "relevance_explanation": "Section 79 in the original 2000 Act sets the safe-harbour condition for network service providers lacking knowledge or exercising due diligence."
+    },
+    {
+      "question_id": "EVAL-11",
+      "category": "Intermediary obligations",
+      "question": "What due diligence obligations must an intermediary observe under Rule 3 of the IT Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [146],
+      "expected_section_numbers": ["3"],
+      "expected_headings": ["Due diligence by an intermediary"],
+      "relevance_explanation": "Rule 3 prescribes intermediary due diligence rules, privacy policy publication, prohibited content categories, and Grievance Officer timelines."
+    },
+    {
+      "question_id": "EVAL-12",
+      "category": "Intermediary obligations",
+      "question": "Where and within what timeframe can a user appeal against a Grievance Officer decision of an intermediary under the IT Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [147],
+      "expected_section_numbers": ["3A"],
+      "expected_headings": ["Appeal to Grievance Appellate Committee(s)"],
+      "relevance_explanation": "Rule 3A establishes Grievance Appellate Committees and allows an aggrieved person to prefer an appeal within thirty days of receipt of the Grievance Officer's communication."
+    },
+    {
+      "question_id": "EVAL-13",
+      "category": "Intermediary obligations",
+      "question": "What additional due diligence obligations apply to a significant social media intermediary under Rule 4 of the IT Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [148],
+      "expected_section_numbers": ["4"],
+      "expected_headings": ["Additional due diligence to be observed by significant social media intermediary 4[and online gaming intermediary]"],
+      "relevance_explanation": "Rule 4 mandates appointment of a Chief Compliance Officer, nodal contact person, Resident Grievance Officer, compliance reports, and first-originator traceability."
+    },
+    {
+      "question_id": "EVAL-14",
+      "category": "Intermediary obligations",
+      "question": "What is the legal consequence if an intermediary fails to observe the Information Technology Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [154],
+      "expected_section_numbers": ["7"],
+      "expected_headings": ["Non"],
+      "relevance_explanation": "Rule 7 states that where an intermediary fails to observe these rules, Section 79(1) exemption shall not apply and the intermediary is liable for punishment under applicable law."
+    },
+    {
+      "question_id": "EVAL-15",
+      "category": "Confidentiality and privacy",
+      "question": "What penalty is provided under Section 72 of the Information Technology Act, 2000 for breach of confidentiality and privacy?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [72],
+      "expected_section_numbers": ["72"],
+      "expected_headings": ["Penalty for breach of confidentiality and privacy"],
+      "relevance_explanation": "Section 72 penalizes any person who, having secured access to electronic records or information pursuant to powers under the Act, discloses it without consent."
+    },
+    {
+      "question_id": "EVAL-16",
+      "category": "Confidentiality and privacy",
+      "question": "When may the Controller issue directions to decrypt information under Section 69 of the Information Technology Act, 2000?",
+      "support_status": "supported",
+      "expected_document_id": 1,
+      "expected_document": "Information Technology Act, 2000 (Original Enactment, Act No. 21 of 2000)",
+      "expected_section_ids": [69],
+      "expected_section_numbers": ["69"],
+      "expected_headings": ["Directions of Controller to a subscriber to extend facilities to decrypt information"],
+      "relevance_explanation": "Section 69 empowers the Controller to direct interception/decryption of information in the interest of sovereignty, security, or public order (original 2000 text)."
+    },
+    {
+      "question_id": "EVAL-17",
+      "category": "Confidentiality and privacy",
+      "question": "How is emergency blocking of information ordered and reviewed under the IT Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [163, 164],
+      "expected_section_numbers": ["16", "17"],
+      "expected_headings": [
+        "Blocking of information in case of emergency",
+        "Review of directions issued"
+      ],
+      "relevance_explanation": "Rule 16 authorizes emergency blocking directions by the Authorised Officer and Rule 17 requires Review Committee review."
+    },
+    {
+      "question_id": "EVAL-18",
+      "category": "Consent",
+      "question": "What are the statutory requirements for valid consent and withdrawal of consent under Section 6 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [104],
+      "expected_section_numbers": ["6"],
+      "expected_headings": ["Consent"],
+      "relevance_explanation": "Section 6 mandates that consent be free, specific, informed, unconditional, unambiguous with clear affirmative action, limited to necessary data, and withdrawable."
+    },
+    {
+      "question_id": "EVAL-19",
+      "category": "Consent",
+      "question": "What are the legitimate uses for which personal data may be processed without consent under Section 7 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [105],
+      "expected_section_numbers": ["7"],
+      "expected_headings": ["Certain legitimate uses"],
+      "relevance_explanation": "Section 7 lists legitimate uses including voluntary provision for specified purposes, State functions, legal compliance, medical emergencies, and employment purposes."
+    },
+    {
+      "question_id": "EVAL-20",
+      "category": "Consent",
+      "question": "What are the registration conditions and obligations of a Consent Manager under Rule 4 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [172, 192],
+      "expected_section_numbers": ["4", "First Schedule"],
+      "expected_headings": [
+        "Registration and obligations of Consent Manager",
+        "First Schedule"
+      ],
+      "relevance_explanation": "Rule 4 governs Consent Manager registration and fiduciary duties to Data Principals in conjunction with the First Schedule conditions."
+    },
+    {
+      "question_id": "EVAL-21",
+      "category": "Consent",
+      "question": "How must a Data Fiduciary obtain verifiable consent before processing personal data of a child or a person with disability under the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [178, 179],
+      "expected_section_numbers": ["10", "11"],
+      "expected_headings": [
+        "Verifiable consent for processing of personal data of child",
+        "Verifiable consent for processing of personal data of person with disability who has lawful guardian"
+      ],
+      "relevance_explanation": "Rule 10 specifies identity and age verification measures for verifiable parental consent, and Rule 11 governs verifiable consent of a lawful guardian."
+    },
+    {
+      "question_id": "EVAL-22",
+      "category": "Notice",
+      "question": "What must be included in a notice accompanying a request for consent under Section 5 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [103],
+      "expected_section_numbers": ["5"],
+      "expected_headings": ["Notice"],
+      "relevance_explanation": "Section 5 requires notice specifying the personal data, processing purpose, manner of exercising rights under Sections 6(4) and 13, and Board complaint mechanism."
+    },
+    {
+      "question_id": "EVAL-23",
+      "category": "Notice",
+      "question": "What clarity and standalone requirements govern a Data Fiduciary notice under Rule 3 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [171],
+      "expected_section_numbers": ["3"],
+      "expected_headings": ["Notice given by Data Fiduciary to Data Principal"],
+      "relevance_explanation": "Rule 3 requires the notice to be understandable independently of other information, include an itemised description of personal data, and specify purpose and links for rights/withdrawal."
+    },
+    {
+      "question_id": "EVAL-24",
+      "category": "Personal data processing",
+      "question": "When does the DPDP Act, 2023 apply to digital personal data and what are the lawful grounds for processing?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [101, 102],
+      "expected_section_numbers": ["3", "4"],
+      "expected_headings": [
+        "Application of Act",
+        "Grounds for processing personal data"
+      ],
+      "relevance_explanation": "Section 3 defines territorial and material applicability (including exclusions for personal/domestic and publicly available data) and Section 4 restricts processing to consent or legitimate uses for lawful purposes."
+    },
+    {
+      "question_id": "EVAL-25",
+      "category": "Personal data processing",
+      "question": "How does Section 16 of the DPDP Act, 2023 regulate processing and transfer of personal data outside India?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [114],
+      "expected_section_numbers": ["16"],
+      "expected_headings": ["Processing of personal data outside India"],
+      "relevance_explanation": "Section 16 empowers the Central Government to restrict cross-border transfers by notification to specific countries or territories while preserving stricter sectoral laws."
+    },
+    {
+      "question_id": "EVAL-26",
+      "category": "Personal data processing",
+      "question": "What exemptions from Data Fiduciary obligations exist under Section 17 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [115],
+      "expected_section_numbers": ["17"],
+      "expected_headings": ["Exemptions"],
+      "relevance_explanation": "Section 17 outlines exemptions for enforcing legal rights, judicial/regulatory functions, crime prevention, sovereignty/security, mergers, and notified research/statistical purposes."
+    },
+    {
+      "question_id": "EVAL-27",
+      "category": "Personal data processing",
+      "question": "What standards apply when the State processes personal data for subsidies, benefits, licences, or permits under Rule 5 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [173, 193],
+      "expected_section_numbers": ["5", "Second Schedule"],
+      "expected_headings": [
+        "Processing of personal data for provision or issue of subsidy, benefit, service, certificate, licence or permit by State and its instrumentalities",
+        "Second Schedule"
+      ],
+      "relevance_explanation": "Rule 5 and the Second Schedule prescribe the standards for State and instrumentality processing under Section 7(b)."
+    },
+    {
+      "question_id": "EVAL-28",
+      "category": "Data fiduciary obligations",
+      "question": "What are the general obligations of a Data Fiduciary regarding accuracy, completeness, erasure, and grievance redressal under Section 8 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [106],
+      "expected_section_numbers": ["8"],
+      "expected_headings": ["General obligations of Data Fiduciary"],
+      "relevance_explanation": "Section 8 establishes overall accountability, Data Processor contracts, data completeness/accuracy, reasonable security safeguards, breach intimation, and erasure upon withdrawal or expired purpose."
+    },
+    {
+      "question_id": "EVAL-29",
+      "category": "Data fiduciary obligations",
+      "question": "What restrictions apply to processing personal data of children under Section 9 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [107],
+      "expected_section_numbers": ["9"],
+      "expected_headings": ["Processing of personal data of children"],
+      "relevance_explanation": "Section 9 requires verifiable parental consent and prohibits processing likely to cause detrimental effect on a child's well-being as well as tracking, behavioural monitoring, and targeted advertising directed at children."
+    },
+    {
+      "question_id": "EVAL-30",
+      "category": "Data fiduciary obligations",
+      "question": "What additional obligations apply to a Significant Data Fiduciary under Section 10 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [108],
+      "expected_section_numbers": ["10"],
+      "expected_headings": ["Additional obligations of Significant Data Fiduciary"],
+      "relevance_explanation": "Section 10 requires Significant Data Fiduciaries to appoint a Data Protection Officer in India, appoint an independent data auditor, and conduct Data Protection Impact Assessments and periodic audits."
+    },
+    {
+      "question_id": "EVAL-31",
+      "category": "Data fiduciary obligations",
+      "question": "What reasonable security safeguards must a Data Fiduciary implement under Rule 6 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [174],
+      "expected_section_numbers": ["6"],
+      "expected_headings": ["Reasonable security safeguards"],
+      "relevance_explanation": "Rule 6 details minimum technical and organizational safeguards including encryption/obfuscation/masking, access controls, log visibility, backups, one-year log retention, and processor contract safeguards."
+    },
+    {
+      "question_id": "EVAL-32",
+      "category": "Data principal rights",
+      "question": "What rights does a Data Principal have to access personal data summaries and seek correction, completion, updating, or erasure under Sections 11 and 12 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [109, 110],
+      "expected_section_numbers": ["11", "12"],
+      "expected_headings": [
+        "Right to access information about personal data",
+        "Right to correction and erasure of personal data"
+      ],
+      "relevance_explanation": "Section 11 grants access to a summary of processed personal data and identities of sharing recipients, while Section 12 grants rights to correction, completion, updating, and erasure."
+    },
+    {
+      "question_id": "EVAL-33",
+      "category": "Data principal rights",
+      "question": "How do Sections 13 and 14 of the DPDP Act, 2023 provide for grievance redressal and the right to nominate?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [111, 112],
+      "expected_section_numbers": ["13", "14"],
+      "expected_headings": [
+        "Right of grievance redressal",
+        "Right to nominate"
+      ],
+      "relevance_explanation": "Section 13 mandates readily available grievance redressal prior to approaching the Board, and Section 14 lets Data Principals nominate another individual to exercise rights upon death or incapacity."
+    },
+    {
+      "question_id": "EVAL-34",
+      "category": "Data principal rights",
+      "question": "How must Data Fiduciaries and Consent Managers publish instructions for Data Principals to exercise their rights under Rule 14 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [182],
+      "expected_section_numbers": ["14"],
+      "expected_headings": ["Rights of Data Principals"],
+      "relevance_explanation": "Rule 14 specifies publication of means and particulars for rights requests, grievance redressal response timelines (not exceeding ninety days), and nomination mechanisms."
+    },
+    {
+      "question_id": "EVAL-35",
+      "category": "Personal data breach provisions",
+      "question": "What information and timelines apply to the intimation of a personal data breach under Rule 7 of the DPDP Rules, 2025?",
+      "support_status": "supported",
+      "expected_document_id": 4,
+      "expected_document": "Digital Personal Data Protection Rules, 2025",
+      "expected_section_ids": [175],
+      "expected_section_numbers": ["7"],
+      "expected_headings": ["Intimation of personal data breach"],
+      "relevance_explanation": "Rule 7 requires immediate breach notification to affected Data Principals and two-stage reporting (without delay and detailed follow-up within 72 hours) to the Data Protection Board."
+    },
+    {
+      "question_id": "EVAL-36",
+      "category": "Personal data breach provisions",
+      "question": "What powers and functions does the Data Protection Board have upon receiving intimation of a personal data breach under Section 27 of the DPDP Act, 2023?",
+      "support_status": "supported",
+      "expected_document_id": 2,
+      "expected_document": "Digital Personal Data Protection Act, 2023",
+      "expected_section_ids": [125],
+      "expected_section_numbers": ["27"],
+      "expected_headings": ["Powers and functions of Board"],
+      "relevance_explanation": "Section 27 empowers the Board, on receiving breach intimation under Section 8(6) or complaints, to direct urgent remedial measures, inquire into the breach, and impose penalties."
+    },
+    {
+      "question_id": "EVAL-37",
+      "category": "Relevant rules",
+      "question": "How are grievances against publishers of news and digital curated content furnished and processed under Part III of the IT Rules, 2021?",
+      "support_status": "supported",
+      "expected_document_id": 3,
+      "expected_document": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021",
+      "expected_section_ids": [156, 157],
+      "expected_section_numbers": ["9", "10"],
+      "expected_headings": [
+        "Observance and adherence to the Code",
+        "Furnishing and processing of grievance"
+      ],
+      "relevance_explanation": "Rule 9 sets the three-tier grievance adherence structure for publishers, and Rule 10 prescribes grievance filing, 24-hour acknowledgment, and 15-day decision timelines."
+    },
+    {
+      "question_id": "EVAL-38",
+      "category": "Unsupported or corpus gap",
+      "question": "What compensation criteria does Section 43A of the Information Technology Act prescribe for failure to protect sensitive personal data?",
+      "support_status": "unsupported",
+      "expected_document_id": null,
+      "expected_document": null,
+      "expected_section_ids": [],
+      "expected_section_numbers": [],
+      "expected_headings": [],
+      "relevance_explanation": "Section 43A was introduced by the Information Technology (Amendment) Act, 2008 (document_id=7), whose official PDF is an unsearchable image scan with 0 parsed sections; only its prospective omission appears in DPDP Act Section 44(2). Therefore, the corpus cannot supply the text of Section 43A."
+    },
+    {
+      "question_id": "EVAL-39",
+      "category": "Unsupported or corpus gap",
+      "question": "What licensing fee and regulatory approval process apply to cryptocurrency mining operations in India?",
+      "support_status": "unsupported",
+      "expected_document_id": null,
+      "expected_document": null,
+      "expected_section_ids": [],
+      "expected_section_numbers": [],
+      "expected_headings": [],
+      "relevance_explanation": "Cryptocurrency mining licensing is outside the statutory subject matter of the imported IT Act 2000, DPDP Act 2023, IT Rules 2021, and DPDP Rules 2025 corpus, so the system must refuse without inventing provisions."
+    },
+    {
+      "question_id": "EVAL-40",
+      "category": "Unsupported or corpus gap",
+      "question": "What did the Supreme Court of India hold in Shreya Singhal v. Union of India regarding intermediary takedown obligations?",
+      "support_status": "unsupported",
+      "expected_document_id": null,
+      "expected_document": null,
+      "expected_section_ids": [],
+      "expected_section_numbers": [],
+      "expected_headings": [],
+      "relevance_explanation": "Case law and judicial precedents (including Shreya Singhal v. Union of India) are explicitly excluded from LexCite AI's statutory-only corpus, requiring an honest out-of-scope refusal."
+    }
+  ]
+}
